@@ -17,6 +17,7 @@ export const LOCALE_ORDER = ['en', 'zh-CN', 'zh-TW'];
 export const LOCALES = {
   'zh-CN': {
     code: 'zh-CN',
+    isPublic: false,
     htmlLang: 'zh-CN',
     path: '/zh-cn/',
     outFile: 'zh-cn/index.html',
@@ -231,6 +232,7 @@ export const LOCALES = {
 
   'zh-TW': {
     code: 'zh-TW',
+    isPublic: false,
     htmlLang: 'zh-Hant-TW',
     path: '/zh-tw/',
     outFile: 'zh-tw/index.html',
@@ -445,6 +447,7 @@ export const LOCALES = {
 
   en: {
     code: 'en',
+    isPublic: true,
     htmlLang: 'en',
     path: '/',
     outFile: 'index.html',

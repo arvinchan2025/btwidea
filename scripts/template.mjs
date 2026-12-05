@@ -13,6 +13,7 @@ const jsonForHtml = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const hrefFor = (url) => esc(url);
 
 const legalPath = (locale, kind) => `${locale.path}${kind}/`;
+const PUBLIC_LOCALE_ORDER = LOCALE_ORDER.filter((code) => LOCALES[code].isPublic);
 
 const pvuvAnalyticsTag = `<script defer src="https://www.pvuv.ai/f.js"
         data-site="K7Ev7rzC"
@@ -100,7 +101,7 @@ const sproutArt = `
 function languageSwitch(locale) {
   return `
     <nav class="lang-switch" aria-label="${esc(locale.ui.languageLabel)}">
-      ${LOCALE_ORDER.map((code) => {
+      ${PUBLIC_LOCALE_ORDER.map((code) => {
         const item = LOCALES[code];
         const current = code === locale.code;
         const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
@@ -457,7 +458,7 @@ function structuredData(locale) {
       name: 'btwidea',
       alternateName: 'btwidea.com',
       description: locale.meta.description,
-      inLanguage: ['en', 'zh-CN', 'zh-Hant'],
+      inLanguage: ['en'],
     },
     {
       '@type': 'WebPage',
@@ -547,34 +548,21 @@ function structuredData(locale) {
 
 function head(locale, cssVersion, jsVersion) {
   const pageUrl = `${SITE.url}${locale.path}`;
-  const alternates = LOCALE_ORDER.map((code) => {
-    const item = LOCALES[code];
-    const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
-    return `<link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${item.path}">`;
-  }).join('\n    ');
-  const ogAlternates = LOCALE_ORDER.filter((code) => code !== locale.code)
-    .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
-    .join('\n    ');
-
-  const preferenceRoutes = Object.fromEntries(
-    LOCALE_ORDER.filter((code) => code !== 'en').map((code) => [code, LOCALES[code].path]),
-  );
-
-  const preferenceRedirect =
-    locale.code === 'en'
-      ? `<script>
-      (function () {
-        try {
-          var routes = ${jsonForHtml(preferenceRoutes)};
-          var path = location.pathname;
-          var preference = localStorage.getItem('btwidea-language');
-          if ((path === '/' || path === '/index.html') && routes[preference]) {
-            location.replace(routes[preference] + location.search + location.hash);
-          }
-        } catch (error) {}
-      })();
-    </script>`
-      : '';
+  const alternates = locale.isPublic
+    ? PUBLIC_LOCALE_ORDER.map((code) => {
+        const item = LOCALES[code];
+        const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
+        return `<link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${item.path}">`;
+      }).join('\n    ')
+    : '';
+  const defaultAlternate = locale.isPublic
+    ? `<link rel="alternate" hreflang="x-default" href="${SITE.url}/">`
+    : '';
+  const ogAlternates = locale.isPublic
+    ? PUBLIC_LOCALE_ORDER.filter((code) => code !== locale.code)
+        .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
+        .join('\n    ')
+    : '';
 
   const fontPreloads =
     locale.code === 'en'
@@ -586,11 +574,10 @@ function head(locale, cssVersion, jsVersion) {
   return `
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    ${preferenceRedirect}
     <title>${esc(locale.meta.title)}</title>
     <meta name="description" content="${esc(locale.meta.description)}">
     <meta name="keywords" content="${esc(locale.meta.keywords)}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="${locale.isPublic ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'}">
     <meta name="application-name" content="btwidea">
     <meta name="apple-mobile-web-app-title" content="btwidea">
     <meta name="theme-color" content="#f3ede1">
@@ -598,7 +585,7 @@ function head(locale, cssVersion, jsVersion) {
 
     <link rel="canonical" href="${pageUrl}">
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${SITE.url}/">
+    ${defaultAlternate}
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="btwidea">
@@ -654,7 +641,7 @@ export function renderPage(locale, cssVersion, jsVersion) {
 function legalLanguageSwitch(locale, kind) {
   return `
     <nav class="lang-switch" aria-label="${esc(locale.ui.languageLabel)}">
-      ${LOCALE_ORDER.map((code) => {
+      ${PUBLIC_LOCALE_ORDER.map((code) => {
         const item = LOCALES[code];
         const current = code === locale.code;
         const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
@@ -667,14 +654,21 @@ function legalLanguageSwitch(locale, kind) {
 
 function legalHead(locale, kind, page, cssVersion) {
   const pageUrl = `${SITE.url}${legalPath(locale, kind)}`;
-  const alternates = LOCALE_ORDER.map((code) => {
-    const item = LOCALES[code];
-    const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
-    return `<link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${legalPath(item, kind)}">`;
-  }).join('\n    ');
-  const ogAlternates = LOCALE_ORDER.filter((code) => code !== locale.code)
-    .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
-    .join('\n    ');
+  const alternates = locale.isPublic
+    ? PUBLIC_LOCALE_ORDER.map((code) => {
+        const item = LOCALES[code];
+        const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
+        return `<link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${legalPath(item, kind)}">`;
+      }).join('\n    ')
+    : '';
+  const defaultAlternate = locale.isPublic
+    ? `<link rel="alternate" hreflang="x-default" href="${SITE.url}${legalPath(LOCALES.en, kind)}">`
+    : '';
+  const ogAlternates = locale.isPublic
+    ? PUBLIC_LOCALE_ORDER.filter((code) => code !== locale.code)
+        .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
+        .join('\n    ')
+    : '';
   const fontPreloads =
     locale.code === 'en'
       ? `<link rel="preload" href="/assets/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -698,7 +692,7 @@ function legalHead(locale, kind, page, cssVersion) {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${esc(page.metaTitle)}</title>
     <meta name="description" content="${esc(page.metaDescription)}">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="${locale.isPublic ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow'}">
     <meta name="application-name" content="btwidea">
     <meta name="apple-mobile-web-app-title" content="btwidea">
     <meta name="theme-color" content="#f3ede1">
@@ -706,7 +700,7 @@ function legalHead(locale, kind, page, cssVersion) {
 
     <link rel="canonical" href="${pageUrl}">
     ${alternates}
-    <link rel="alternate" hreflang="x-default" href="${SITE.url}${legalPath(LOCALES.en, kind)}">
+    ${defaultAlternate}
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="btwidea">

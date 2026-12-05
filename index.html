@@ -3,18 +3,6 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <script>
-      (function () {
-        try {
-          var routes = {"zh-CN":"/zh-cn/","zh-TW":"/zh-tw/"};
-          var path = location.pathname;
-          var preference = localStorage.getItem('btwidea-language');
-          if ((path === '/' || path === '/index.html') && routes[preference]) {
-            location.replace(routes[preference] + location.search + location.hash);
-          }
-        } catch (error) {}
-      })();
-    </script>
     <title>btwidea — a small greenhouse for light ideas</title>
     <meta name="description" content="btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.">
     <meta name="keywords" content="btwidea, PineWhisper, New Year Wish Jar, small ideas, creative experiments, no-login, Christmas tree, wish jar">
@@ -26,15 +14,12 @@
 
     <link rel="canonical" href="https://btwidea.com/">
     <link rel="alternate" hreflang="en" href="https://btwidea.com/">
-    <link rel="alternate" hreflang="zh-CN" href="https://btwidea.com/zh-cn/">
-    <link rel="alternate" hreflang="zh-Hant" href="https://btwidea.com/zh-tw/">
     <link rel="alternate" hreflang="x-default" href="https://btwidea.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="btwidea">
     <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="zh_CN">
-    <meta property="og:locale:alternate" content="zh_TW">
+    
     <meta property="og:url" content="https://btwidea.com/">
     <meta property="og:title" content="btwidea — small ideas, carefully grown">
     <meta property="og:description" content="A small, careful greenhouse for light ideas. No logins, no waiting. Now live: PineWhisper and New Year Wish Jar.">
@@ -60,7 +45,7 @@
     <script defer src="https://www.pvuv.ai/f.js"
         data-site="K7Ev7rzC"
         data-api="https://in.pvuv.ai"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://btwidea.com/#website","url":"https://btwidea.com/","name":"btwidea","alternateName":"btwidea.com","description":"btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.","inLanguage":["en","zh-CN","zh-Hant"]},{"@type":"WebPage","@id":"https://btwidea.com/#webpage","url":"https://btwidea.com/","name":"btwidea — a small greenhouse for light ideas","description":"btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.","inLanguage":"en","isPartOf":{"@id":"https://btwidea.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://btwidea.com/assets/og-image.png","width":1200,"height":630}},{"@type":"ItemList","@id":"https://btwidea.com/#projects","name":"Projects incubated by btwidea","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"PineWhisper","url":"https://pinewhisper.btwidea.com/","description":"In ten seconds, grow a little illustrated pine. Send it to friends and ask them to hang a charm and leave one whispered note. Every note stays sealed until Christmas morning, 25 December 2026.","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript.","inLanguage":["en","zh-CN","zh-Hant"],"image":"https://btwidea.com/assets/pinewhisper-tree.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://btwidea.com/#website"}}},{"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"New Year Wish Jar","url":"https://wishjar.btwidea.com/","description":"Fold tonight’s wish into paper and tuck it into a jar for 2027. No sign-up, no email; it opens with the first light of the new year.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript.","inLanguage":["en","es","zh-CN","zh-Hant"],"image":"https://wishjar.btwidea.com/og-wishjar.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://btwidea.com/#website"}}}]},{"@type":"FAQPage","@id":"https://btwidea.com/#faq","name":"btwidea — a small guide","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is btwidea.com?","acceptedAnswer":{"@type":"Answer","text":"btwidea.com is a small idea greenhouse — and the front door to what grows inside. From time to time it introduces no-login toys and useful little tools, each a complete little world of its own."}},{"@type":"Question","name":"Do I need an account to use these projects?","acceptedAnswer":{"@type":"Answer","text":"No. The projects here are designed to open without an account or password. If a particular experience needs to save something you make, that project explains exactly how on its own page."}},{"@type":"Question","name":"Do the projects share data with each other?","acceptedAnswer":{"@type":"Answer","text":"They do not. Each project lives on its own subdomain with its own data boundary, like separate little shops on the same street. The homepage only introduces and points to them; your content is not carried from one project to another."}},{"@type":"Question","name":"Does the homepage collect my data?","acceptedAnswer":{"@type":"Answer","text":"The homepage requires no login and has no cross-project accounts. It uses PVUV for page-view analytics to understand traffic. PVUV may store a random visitor identifier in cookies or local storage. Individual projects process their own operational data as described on their pages."}},{"@type":"Question","name":"When will something new appear?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed schedule: when an idea is ready, it goes live. To suggest an idea, or simply ask what is sprouting next, write to hello@btwidea.com."}}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://btwidea.com/#website","url":"https://btwidea.com/","name":"btwidea","alternateName":"btwidea.com","description":"btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.","inLanguage":["en"]},{"@type":"WebPage","@id":"https://btwidea.com/#webpage","url":"https://btwidea.com/","name":"btwidea — a small greenhouse for light ideas","description":"btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.","inLanguage":"en","isPartOf":{"@id":"https://btwidea.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://btwidea.com/assets/og-image.png","width":1200,"height":630}},{"@type":"ItemList","@id":"https://btwidea.com/#projects","name":"Projects incubated by btwidea","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebApplication","name":"PineWhisper","url":"https://pinewhisper.btwidea.com/","description":"In ten seconds, grow a little illustrated pine. Send it to friends and ask them to hang a charm and leave one whispered note. Every note stays sealed until Christmas morning, 25 December 2026.","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript.","inLanguage":["en","zh-CN","zh-Hant"],"image":"https://btwidea.com/assets/pinewhisper-tree.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://btwidea.com/#website"}}},{"@type":"ListItem","position":2,"item":{"@type":"WebApplication","name":"New Year Wish Jar","url":"https://wishjar.btwidea.com/","description":"Fold tonight’s wish into paper and tuck it into a jar for 2027. No sign-up, no email; it opens with the first light of the new year.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript.","inLanguage":["en","es","zh-CN","zh-Hant"],"image":"https://wishjar.btwidea.com/og-wishjar.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://btwidea.com/#website"}}}]},{"@type":"FAQPage","@id":"https://btwidea.com/#faq","name":"btwidea — a small guide","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is btwidea.com?","acceptedAnswer":{"@type":"Answer","text":"btwidea.com is a small idea greenhouse — and the front door to what grows inside. From time to time it introduces no-login toys and useful little tools, each a complete little world of its own."}},{"@type":"Question","name":"Do I need an account to use these projects?","acceptedAnswer":{"@type":"Answer","text":"No. The projects here are designed to open without an account or password. If a particular experience needs to save something you make, that project explains exactly how on its own page."}},{"@type":"Question","name":"Do the projects share data with each other?","acceptedAnswer":{"@type":"Answer","text":"They do not. Each project lives on its own subdomain with its own data boundary, like separate little shops on the same street. The homepage only introduces and points to them; your content is not carried from one project to another."}},{"@type":"Question","name":"Does the homepage collect my data?","acceptedAnswer":{"@type":"Answer","text":"The homepage requires no login and has no cross-project accounts. It uses PVUV for page-view analytics to understand traffic. PVUV may store a random visitor identifier in cookies or local storage. Individual projects process their own operational data as described on their pages."}},{"@type":"Question","name":"When will something new appear?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed schedule: when an idea is ready, it goes live. To suggest an idea, or simply ask what is sprouting next, write to hello@btwidea.com."}}]}]}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -86,7 +71,7 @@
         <div class="header-tools">
           
     <nav class="lang-switch" aria-label="Change language">
-      <a href="/" hreflang="en" lang="en" data-lang="en" aria-label="EN · English" aria-current="page">EN</a><a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" aria-label="简 · 简体中文">简</a><a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant-TW" data-lang="zh-TW" aria-label="繁 · 繁體中文">繁</a>
+      <a href="/" hreflang="en" lang="en" data-lang="en" aria-label="EN · English" aria-current="page">EN</a>
     </nav>
           <a class="header-cta" href="https://pinewhisper.btwidea.com/" target="_blank" rel="noopener noreferrer">
             <span>PineWhisper</span>
@@ -562,6 +547,6 @@
         <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-  <script src="/assets/site.js?v=ff6858ba2a" defer></script>
+  <script src="/assets/site.js?v=7691582223" defer></script>
 </body>
 </html>

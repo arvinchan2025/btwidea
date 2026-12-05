@@ -291,7 +291,7 @@ try {
 
       assert.equal(meta.title, expected.meta.title);
       assert.equal(meta.description, expected.meta.description);
-      assert.match(meta.robots, /index/);
+      assert.match(meta.robots, expected.isPublic ? /^index/ : /^noindex/);
       assert.equal(meta.canonical, `${SITE.url}${expected.path}`);
       assert.equal(meta.ogTitle, expected.meta.ogTitle);
       assert.equal(meta.ogDescription, expected.meta.ogDescription);
@@ -304,7 +304,7 @@ try {
       assert.equal(meta.faqCount, expected.guide.faqs.length);
       assert.deepEqual(
         new Set(meta.alternates.map((item) => item.hreflang)),
-        new Set(['zh-CN', 'zh-Hant', 'en', 'x-default']),
+        expected.isPublic ? new Set(['en', 'x-default']) : new Set(),
       );
     });
 
@@ -407,7 +407,11 @@ try {
     }
     const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
     for (const code of LOCALE_ORDER) {
-      assert.ok(sitemap.includes(`<loc>${SITE.url}${LOCALES[code].path}</loc>`), `sitemap missing ${code}`);
+      const included = sitemap.includes(`<loc>${SITE.url}${LOCALES[code].path}</loc>`);
+      assert.equal(included, LOCALES[code].isPublic, `sitemap visibility mismatch for ${code}`);
+    }
+    for (const path of ['/zh-cn/privacy/', '/zh-tw/privacy/', '/zh-cn/terms/', '/zh-tw/terms/']) {
+      assert.equal(sitemap.includes(`<loc>${SITE.url}${path}</loc>`), false, `sitemap should omit ${path}`);
     }
     const robots = await (await fetch(`${base}/robots.txt`)).text();
     assert.match(robots, /Sitemap: https:\/\/btwidea\.com\/sitemap\.xml/);
@@ -452,7 +456,9 @@ try {
           await page.locator('link[rel="canonical"]').getAttribute('href'),
           `${SITE.url}${path}`,
         );
-        assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /index/);
+        assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), locale.isPublic ? /^index/ : /^noindex/);
+        assert.equal(await page.locator('.lang-switch a').count(), 1);
+        assert.equal(await page.locator('.lang-switch a[data-lang="en"]').count(), 1);
         assert.equal(await page.locator('script[data-site="K7Ev7rzC"]').evaluate((script) => script.parentElement === document.head), true);
         assert.equal(await page.locator('.footer-legal a').count(), 2);
         const visibleTextLength = await page.evaluate(() => document.body.innerText.trim().length);
@@ -479,52 +485,37 @@ try {
       assert.equal(new URL(page.url()).pathname, '/', `${locale} should stay on /`);
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.title(), LOCALES.en.meta.title);
+      assert.equal(await page.locator('.lang-switch a').count(), 1);
       await context.close();
     }
   });
 
-  await check('language switch routes and preference persistence', async () => {
+  await check('English-only navigation and hidden locale isolation', async () => {
     const context = await newTestContext({ locale: 'en-US' });
     const page = await context.newPage();
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+
+    assert.equal(await page.locator('.lang-switch a').count(), 1);
     assert.equal(await page.locator('.lang-switch a[data-lang="en"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('.lang-switch a[data-lang="zh-CN"]').count(), 0);
+    assert.equal(await page.locator('.lang-switch a[data-lang="zh-TW"]').count(), 0);
 
-    await page.locator('.lang-switch a[data-lang="zh-CN"]').click();
-    await page.waitForLoadState('networkidle');
-    assert.equal(new URL(page.url()).pathname, '/zh-cn/');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
-    assert.equal(await page.locator('.lang-switch a[data-lang="zh-CN"]').getAttribute('aria-current'), 'page');
-    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'zh-CN');
-
-    await page.locator('.lang-switch a[data-lang="zh-TW"]').click();
-    await page.waitForLoadState('networkidle');
-    assert.equal(new URL(page.url()).pathname, '/zh-tw/');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hant-TW');
-    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'zh-TW');
-
-    await page.locator('.lang-switch a[data-lang="en"]').click();
-    await page.waitForLoadState('networkidle');
-    assert.equal(new URL(page.url()).pathname, '/');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'en');
-
-    // A saved non-English choice is applied on a later unprefixed visit.
-    await page.locator('.lang-switch a[data-lang="zh-TW"]').click();
-    await page.waitForLoadState('networkidle');
-    await page.goto(`${base}/?source=test#projects`, { waitUntil: 'networkidle' });
-    assert.equal(page.url(), `${base}/zh-tw/?source=test#projects`);
-
-    // The explicit English choice keeps the default route unprefixed on reload.
-    await page.locator('.lang-switch a[data-lang="en"]').click();
-    await page.waitForLoadState('networkidle');
-    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-
-    // A saved preference must not override an explicitly prefixed URL.
+    // Old preferences must not redirect the public English entry page.
     await page.evaluate(() => localStorage.setItem('btwidea-language', 'zh-TW'));
-    await page.goto(`${base}/zh-cn/`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/zh-cn/');
+    await page.goto(`${base}/?source=test#projects`, { waitUntil: 'networkidle' });
+    assert.equal(new URL(page.url()).pathname, '/');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+
+    // Retained Chinese pages remain reachable by direct URL but are not public/indexable.
+    for (const hidden of ['/zh-cn/', '/zh-tw/']) {
+      await page.goto(`${base}${hidden}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
+      assert.equal(await page.locator('.lang-switch a').count(), 1);
+      assert.equal(await page.locator('.lang-switch a[data-lang="en"]').count(), 1);
+      await page.locator('.lang-switch a[data-lang="en"]').click();
+      await page.waitForLoadState('networkidle');
+      assert.equal(new URL(page.url()).pathname, '/');
+    }
 
     const oldRoute = await fetch(`${base}/en/`);
     assert.equal(oldRoute.status, 404, 'the old /en/ route should not be published');

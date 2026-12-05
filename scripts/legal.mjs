@@ -9,7 +9,7 @@ export const LEGAL = {
       title: 'Privacy Policy',
       metaTitle: 'Privacy Policy · btwidea',
       metaDescription:
-        'How btwidea.com handles language preferences, page-view analytics, hosting logs, and the boundaries between its independent projects.',
+        'How btwidea.com handles page-view analytics, hosting logs, and the boundaries between its independent projects.',
       intro:
         'This policy explains what the btwidea.com index handles, what it leaves to the individual projects, and how you can control the small amount of information involved.',
       updatedLabel: 'Last updated',
@@ -19,14 +19,13 @@ export const LEGAL = {
         {
           title: 'Scope',
           paragraphs: [
-            'This policy applies to the btwidea.com index, including its English, Simplified Chinese, and Traditional Chinese pages. It does not apply to independent projects hosted on subdomains such as PineWhisper and New Year Wish Jar. Those projects have their own features, data boundaries, and legal notices, which you should read before using them.',
+            'This policy applies to the btwidea.com index and its language pages. It does not apply to independent projects hosted on subdomains such as PineWhisper and New Year Wish Jar. Those projects have their own features, data boundaries, and legal notices, which you should read before using them.',
           ],
         },
         {
           title: 'What the hub handles',
           paragraphs: [
             'The hub does not provide accounts, passwords, profiles, or user submissions. We do not receive the content you create inside a project merely because you arrived from this index.',
-            'Language preference: when you choose a language, the site stores the key btwidea-language in your browser’s local storage. It is used to return you to that language when you later open an unprefixed entry page. It remains on your device and is not sent to our server.',
             'Page-view analytics: the hub loads PVUV, a third-party page-view analytics service, using site ID K7Ev7rzC. PVUV may process the page address and title, referrer, browser and device characteristics, display information, an approximate location inferred from the network request, interaction events, and a randomly generated visitor identifier stored in first-party cookies or local storage. We use this information to understand traffic and improve the site.',
             'Hosting: Cloudflare delivers the site and processes standard request information such as IP address, user agent, timestamps, and security signals. Its handling is governed by Cloudflare’s own policies.',
             'Email: if you write to hello@btwidea.com, we receive your email address and message so that we can reply.',
@@ -35,7 +34,7 @@ export const LEGAL = {
         {
           title: 'Cookies and local storage',
           paragraphs: [
-            'The language preference is functional. PVUV may set or read first-party cookies and local storage for analytics and visit continuity. The hub does not create account cookies. You can remove these values through your browser settings; clearing them will reset your language preference and any analytics identifiers held in your browser.',
+            'PVUV may set or read first-party cookies and local storage for analytics and visit continuity. The hub does not create account cookies. You can remove these values through your browser settings; clearing them will reset any analytics identifiers held in your browser.',
           ],
         },
         {
@@ -47,7 +46,7 @@ export const LEGAL = {
         {
           title: 'Retention',
           paragraphs: [
-            'The language preference remains in your browser until you clear it. Analytics identifiers and records are kept according to PVUV’s retention practices. Infrastructure logs are retained for security and operations for as long as reasonably needed. Email correspondence is kept as needed to reply and maintain ordinary records.',
+            'Analytics identifiers and records are kept according to PVUV’s retention practices. Infrastructure logs are retained for security and operations for as long as reasonably needed. Email correspondence is kept as needed to reply and maintain ordinary records.',
           ],
         },
         {
@@ -150,7 +149,7 @@ export const LEGAL = {
       title: '隐私政策',
       metaTitle: '隐私政策 · btwidea',
       metaDescription:
-        '了解 btwidea.com 如何处理语言偏好、页面访问统计、托管日志，以及各独立项目之间的数据边界。',
+        '了解 btwidea.com 如何处理页面访问统计、托管日志，以及各独立项目之间的数据边界。',
       intro:
         '这份政策说明 btwidea.com 主站会处理哪些信息、哪些事情留给独立项目处理，以及你如何控制这少量信息。',
       updatedLabel: '最后更新',
@@ -160,14 +159,13 @@ export const LEGAL = {
         {
           title: '适用范围',
           paragraphs: [
-            '本政策适用于 btwidea.com 主站，包括英文、简体中文和繁体中文页面。它不适用于 PineWhisper、New Year Wish Jar 等部署在独立子域上的项目。那些项目有自己的功能、数据边界和法律说明，使用前请阅读对应的页面。',
+            '本政策适用于 btwidea.com 主站及其语言页面。它不适用于 PineWhisper、New Year Wish Jar 等部署在独立子域上的项目。那些项目有自己的功能、数据边界和法律说明，使用前请阅读对应的页面。',
           ],
         },
         {
           title: '主站会处理的信息',
           paragraphs: [
             '主站不提供账号、密码、个人资料或用户投稿功能。仅仅因为从主站进入某个项目，我们不会收到你在该项目中创建的内容。',
-            '语言偏好：当你选择语言时，站点会在浏览器本地存储中写入 btwidea-language，用于你之后打开无语言前缀页面时回到所选语言。该值保存在你的设备上，不会发送到我们的服务器。',
             '页面访问统计：主站通过站点 ID K7Ev7rzC 加载 PVUV 页面访问统计服务。PVUV 可能处理页面地址与标题、来源页面、浏览器和设备特征、屏幕信息、根据网络请求推断的大致位置、交互事件，以及存储在第一方 Cookie 或本地存储中的随机访问标识。我们使用这些信息了解访问情况并改进站点。',
             '托管：Cloudflare 负责向你的浏览器提供站点内容，并处理 IP 地址、User-Agent、时间戳和安全信号等标准请求信息。其处理适用 Cloudflare 自身的政策。',
             '邮件：如果你写信到 hello@btwidea.com，我们会收到你的邮箱地址和邮件内容，以便回复。',
@@ -176,7 +174,7 @@ export const LEGAL = {
         {
           title: 'Cookie 与本地存储',
           paragraphs: [
-            '语言偏好属于功能性存储。PVUV 可能会为访问统计和访客连续性写入或读取第一方 Cookie 与本地存储。主站不会创建账号 Cookie。你可以通过浏览器设置清除这些数据；清除后，语言偏好和浏览器中的访问统计标识会被重置。',
+            'PVUV 可能会为访问统计和访客连续性写入或读取第一方 Cookie 与本地存储。主站不会创建账号 Cookie。你可以通过浏览器设置清除这些数据；清除后，浏览器中的访问统计标识会被重置。',
           ],
         },
         {
@@ -188,7 +186,7 @@ export const LEGAL = {
         {
           title: '保留期限',
           paragraphs: [
-            '语言偏好会一直保存在你的浏览器中，直到你主动清除。访问统计标识和记录按 PVUV 的保留规则处理。基础设施日志会在安全与运营所需的合理期限内保留。邮件往来会在回复和保存日常记录所需的范围内保留。',
+            '访问统计标识和记录按 PVUV 的保留规则处理。基础设施日志会在安全与运营所需的合理期限内保留。邮件往来会在回复和保存日常记录所需的范围内保留。',
           ],
         },
         {
@@ -291,7 +289,7 @@ export const LEGAL = {
       title: '隱私政策',
       metaTitle: '隱私政策 · btwidea',
       metaDescription:
-        '了解 btwidea.com 如何處理語言偏好、頁面造訪統計、託管日誌，以及各獨立專案之間的資料邊界。',
+        '了解 btwidea.com 如何處理頁面造訪統計、託管日誌，以及各獨立專案之間的資料邊界。',
       intro:
         '這份政策說明 btwidea.com 主站會處理哪些資訊、哪些事情留給獨立專案處理，以及你如何控制這少量資訊。',
       updatedLabel: '最後更新',
@@ -301,14 +299,13 @@ export const LEGAL = {
         {
           title: '適用範圍',
           paragraphs: [
-            '本政策適用於 btwidea.com 主站，包括英文、簡體中文和繁體中文頁面。它不適用於 PineWhisper、New Year Wish Jar 等部署在獨立子網域的專案。那些專案有自己的功能、資料邊界和法律說明，使用前請閱讀對應的頁面。',
+            '本政策適用於 btwidea.com 主站及其語言頁面。它不適用於 PineWhisper、New Year Wish Jar 等部署在獨立子網域的專案。那些專案有自己的功能、資料邊界和法律說明，使用前請閱讀對應的頁面。',
           ],
         },
         {
           title: '主站會處理的資訊',
           paragraphs: [
             '主站不提供帳號、密碼、個人資料或使用者投稿功能。僅僅因為從主站進入某個專案，我們不會收到你在該專案中建立的內容。',
-            '語言偏好：當你選擇語言時，站點會在瀏覽器本機儲存中寫入 btwidea-language，用於你之後開啟無語言前綴頁面時回到所選語言。該值保存在你的裝置上，不會傳送到我們的伺服器。',
             '頁面造訪統計：主站透過站點 ID K7Ev7rzC 載入 PVUV 頁面造訪統計服務。PVUV 可能處理頁面網址與標題、來源頁面、瀏覽器與裝置特徵、螢幕資訊、依網路請求推斷的大致位置、互動事件，以及儲存在第一方 Cookie 或本機儲存中的隨機造訪識別碼。我們使用這些資訊了解造訪情況並改善站點。',
             '託管：Cloudflare 負責向你的瀏覽器提供站點內容，並處理 IP 位址、User-Agent、時間戳記和安全訊號等標準請求資訊。其處理適用 Cloudflare 自身的政策。',
             '電子郵件：如果你寫信到 hello@btwidea.com，我們會收到你的電子郵件地址和信件內容，以便回覆。',
@@ -317,7 +314,7 @@ export const LEGAL = {
         {
           title: 'Cookie 與本機儲存',
           paragraphs: [
-            '語言偏好屬於功能性儲存。PVUV 可能會為造訪統計和訪客連續性寫入或讀取第一方 Cookie 與本機儲存。主站不會建立帳號 Cookie。你可以透過瀏覽器設定清除這些資料；清除後，語言偏好和瀏覽器中的造訪統計識別碼會被重設。',
+            'PVUV 可能會為造訪統計和訪客連續性寫入或讀取第一方 Cookie 與本機儲存。主站不會建立帳號 Cookie。你可以透過瀏覽器設定清除這些資料；清除後，瀏覽器中的造訪統計識別碼會被重設。',
           ],
         },
         {
@@ -329,7 +326,7 @@ export const LEGAL = {
         {
           title: '保留期限',
           paragraphs: [
-            '語言偏好會一直保存在你的瀏覽器中，直到你主動清除。造訪統計識別碼和紀錄依 PVUV 的保留規則處理。基礎設施日誌會在安全與營運所需的合理期限內保留。電子郵件往來會在回覆和保存日常紀錄所需的範圍內保留。',
+            '造訪統計識別碼和紀錄依 PVUV 的保留規則處理。基礎設施日誌會在安全與營運所需的合理期限內保留。電子郵件往來會在回覆和保存日常紀錄所需的範圍內保留。',
           ],
         },
         {

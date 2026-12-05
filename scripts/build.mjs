@@ -21,6 +21,7 @@ const cssVersion = hashOf(css);
 const jsVersion = hashOf(js);
 const buildDate = new Date().toISOString().slice(0, 10);
 const legalPath = (locale, kind) => `${locale.path}${kind}/`;
+const PUBLIC_LOCALE_ORDER = LOCALE_ORDER.filter((code) => LOCALES[code].isPublic);
 
 for (const code of LOCALE_ORDER) {
   const locale = LOCALES[code];
@@ -40,9 +41,9 @@ for (const code of LOCALE_ORDER) {
 
 await write('404.html', render404(cssVersion));
 
-const localeSitemapEntries = LOCALE_ORDER.map((code) => {
+const localeSitemapEntries = PUBLIC_LOCALE_ORDER.map((code) => {
   const locale = LOCALES[code];
-  const alternates = LOCALE_ORDER.map((altCode) => {
+  const alternates = PUBLIC_LOCALE_ORDER.map((altCode) => {
     const alt = LOCALES[altCode];
     const hreflang = altCode === 'zh-TW' ? 'zh-Hant' : altCode;
     return `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${alt.path}" />`;
@@ -58,9 +59,9 @@ ${alternates}
 });
 
 const legalSitemapEntries = LEGAL_KINDS.flatMap((kind) =>
-  LOCALE_ORDER.map((code) => {
+  PUBLIC_LOCALE_ORDER.map((code) => {
     const locale = LOCALES[code];
-    const alternates = LOCALE_ORDER.map((altCode) => {
+    const alternates = PUBLIC_LOCALE_ORDER.map((altCode) => {
       const alt = LOCALES[altCode];
       const hreflang = altCode === 'zh-TW' ? 'zh-Hant' : altCode;
       return `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${legalPath(alt, kind)}" />`;
@@ -123,23 +124,21 @@ await write(
 - No login is required. There are no cross-project accounts.
 - The homepage loads PVUV for page-view analytics; PVUV may use first-party cookies or local storage for a random visitor identifier. There is no login or cross-project account system.
 - Each project lives on its own subdomain with its own data boundary. Read each project's own page for its data practices and rules.
-- Languages: English (default, at the root URL), Simplified Chinese, Traditional Chinese.
+- Public language: English (at the root URL). Simplified Chinese and Traditional Chinese pages are retained for direct access only, marked noindex, and excluded from navigation, sitemap, hreflang, and this index.
 
 ## Projects
 
 - [PineWhisper](${SITE.pineWhisperUrl}): A no-login illustrated Christmas tree. Hosts grow a tree in about ten seconds; friends hang a charm and leave a sealed whisper. Whispers unlock on 25 December 2026 at 00:00 UTC. Public PNG posters and looping GIFs are supported.
 - [New Year Wish Jar](${SITE.wishJarUrl}): A no-login paper jar for wishes that open at 00:00 on 1 January 2027 in the owner's chosen time zone. Free in Phase 1; available in English, Spanish, Simplified Chinese, and Traditional Chinese.
 
-## Language versions
+## Language
 
 - [English](${SITE.url}/)
-- [Simplified Chinese](${SITE.url}/zh-cn/)
-- [Traditional Chinese](${SITE.url}/zh-tw/)
 
 ## Site documents
 
-- [Privacy Policy](${SITE.url}/privacy/) · [简体中文](${SITE.url}/zh-cn/privacy/) · [繁體中文](${SITE.url}/zh-tw/privacy/)
-- [Terms of Service](${SITE.url}/terms/) · [简体中文](${SITE.url}/zh-cn/terms/) · [繁體中文](${SITE.url}/zh-tw/terms/)
+- [Privacy Policy](${SITE.url}/privacy/)
+- [Terms of Service](${SITE.url}/terms/)
 
 ## Contact
 

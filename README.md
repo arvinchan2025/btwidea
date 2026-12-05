@@ -6,11 +6,11 @@ A warm, lightweight home for small ideas incubated at **btwidea.com**. The homep
 
 ## What is included
 
-- A custom, dependency-free static homepage in Simplified Chinese, Traditional Chinese, and English.
+- A custom, dependency-free static homepage with an English public interface; Simplified and Traditional Chinese copies are retained but hidden from navigation and indexing.
 - Two live projects: PineWhisper and [New Year Wish Jar](https://wishjar.btwidea.com/).
-- Indexable, static Privacy Policy and Terms of Service pages in all three languages.
-- English at the root URL (`/`) as the default, with a visible language switch to the two Chinese editions and a persisted language preference.
-- Three crawlable language URLs (`/`, `/zh-cn/`, `/zh-tw/`) with canonical tags, `hreflang`, localized metadata, Open Graph / Twitter cards, and JSON-LD (`WebSite`, `WebPage`, `ItemList`, `FAQPage`).
+- Indexable, static English Privacy Policy and Terms of Service pages; localized legal copies are retained as noindex pages.
+- English at the root URL (`/`) is the only publicly listed language. Chinese and Traditional Chinese pages remain directly accessible but are `noindex`, unlinked from navigation, and excluded from sitemap, `hreflang`, and `llms.txt`.
+- A single public language URL (`/`) with canonical tags, English `hreflang`/`x-default`, localized metadata, Open Graph / Twitter cards, and JSON-LD (`WebSite`, `WebPage`, `ItemList`, `FAQPage`).
 - `robots.txt`, `sitemap.xml`, `llms.txt`, a web manifest, favicon, apple touch icon, and a custom 404 page.
 - Two self-hosted variable Latin fonts and a subset of Noto Serif SC. Fonts and imagery are first-party; PVUV page-view analytics is the only third-party runtime request.
 - A single optimized project preview image (`assets/pinewhisper-tree.webp`, ~23 KB).
@@ -27,7 +27,7 @@ Then open <http://127.0.0.1:4173>.
 
 ## Run the checks
 
-The test suite starts its own local server, then covers all three languages at desktop, tablet, mobile, and 320 px widths.
+The test suite starts its own local server, then covers the public English pages and the retained noindex Chinese routes at desktop, tablet, mobile, and 320 px widths.
 
 ```bash
 npx playwright install chromium   # first run only
@@ -44,18 +44,18 @@ It checks:
 - Keyboard skip link and focus handling
 - WCAG checks through axe-core
 - Metadata, canonical URLs, `hreflang`, social cards, and JSON-LD
-- The default English root, language preference persistence, manual language routing, PVUV presence, and the custom 404 page
+- The English-only public root, hidden-locale deindexing, PVUV presence, and the custom 404 page
 
 ## Project structure
 
 ```text
 .
-├── index.html               # Generated: English / (default)
-├── zh-cn/index.html         # Generated: Simplified Chinese /zh-cn/
-├── zh-tw/index.html         # Generated: Traditional Chinese /zh-tw/
-├── privacy/, terms/         # Generated: English legal pages
-├── zh-cn/privacy/, zh-cn/terms/
-├── zh-tw/privacy/, zh-tw/terms/
+├── index.html               # Generated: public English / (default)
+├── zh-cn/index.html         # Generated: hidden noindex Simplified Chinese
+├── zh-tw/index.html         # Generated: hidden noindex Traditional Chinese
+├── privacy/, terms/         # Generated: public English legal pages
+├── zh-cn/privacy/, zh-cn/terms/  # Hidden noindex legal copies
+├── zh-tw/privacy/, zh-tw/terms/  # Hidden noindex legal copies
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -107,10 +107,9 @@ That command rebuilds the static pages, packs only the deployable files into `di
 Post-deploy checks used:
 
 - `https://btwidea.com/` (English, no suffix)
-- `https://btwidea.com/zh-cn/`
-- `https://btwidea.com/zh-tw/`
-- `https://btwidea.com/privacy/` and `https://btwidea.com/terms/`
-- localized legal routes under `/zh-cn/` and `/zh-tw/`
+- `https://btwidea.com/zh-cn/` and `/zh-tw/` (hidden, noindex, direct access only)
+- `https://btwidea.com/privacy/` and `https://btwidea.com/terms/` (public English)
+- localized legal routes under `/zh-cn/` and `/zh-tw/` (hidden, noindex)
 - `https://wishjar.btwidea.com/`
 - HTTP apex redirects to HTTPS with `301`
 - Unknown routes return the custom 404 page with status `404`
@@ -126,13 +125,11 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 
 ## Language and URLs
 
-- **English is the default and lives at `/`.** It loads at the bare domain with no language suffix; the browser's locale does not override it.
-- Simplified Chinese: `/zh-cn/`
-- Traditional Chinese: `/zh-tw/`
-- Language switching is explicit through the header links. Every switch writes the selected language to `localStorage` under `btwidea-language`.
-- On a later visit to the unprefixed English entry route (`/`), a saved Chinese preference redirects to the corresponding prefixed route, preserving query string and hash. A saved English preference stays on `/`.
-- Explicit prefixed URLs are authoritative and are never redirected based on preference.
-- `/` is the `x-default`; all three pages are statically generated, canonicalised, and independently indexable.
+- **English is the only public language and lives at `/`** with no language suffix. The browser locale and any previously stored language preference do not redirect the entry page.
+- The language control displays English only.
+- `/zh-cn/` and `/zh-tw/` are retained for direct access and future restoration. They are `noindex`, excluded from the sitemap, carry no hreflang alternates, and are not linked from public navigation or `llms.txt`.
+- English legal pages live at `/privacy/` and `/terms/`; localized legal copies follow the same hidden, noindex policy.
+- `/` is the only `x-default` and indexed public entry.
 
 ## Assets and attribution
 
@@ -142,9 +139,10 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 
 ## Notes
 
-- There is no account system or browser-language redirect; PVUV page-view analytics is the only third-party runtime service, and only an explicitly saved language preference can reroute the unprefixed entry page.
+- There is no account system, browser-language redirect, or language-preference redirect; PVUV page-view analytics is the only third-party runtime service.
 - PVUV may use first-party cookies or local storage for a random visitor identifier; the homepage FAQ discloses this.
 - No CSP or `_headers` policy is currently configured. If a CSP is added, allow `https://www.pvuv.ai` in `script-src` and `https://in.pvuv.ai` in `connect-src`.
 - The production apex domain is served entirely over HTTPS; plain HTTP receives a `301` redirect.
 - The local end-to-end suite stubs the external PVUV script so test runs do not create analytics traffic.
+- Owner-approved exception to the global browser-language rule: this property intentionally presents English only, with Chinese pages retained as hidden noindex copies.
 - New Year Wish Jar is now live at `https://wishjar.btwidea.com/`; the hub links to it as a separate project with its own data boundary.
