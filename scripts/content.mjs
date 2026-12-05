@@ -197,7 +197,7 @@ export const LOCALES = {
         {
           question: '主站会收集我的数据吗？',
           answer:
-            '主页本身不要求登录，也不使用跨项目账号、广告追踪或追踪 Cookie。各子项目可能为了正常运作处理必要数据，具体范围以对应项目内的说明为准。',
+            '主页不要求登录，也不设置跨项目账号；主页使用 PVUV 进行页面访问统计，以了解访问情况。该服务可能通过 Cookie 或本地存储写入随机访问标识。各子项目会独立处理运行所需的数据，具体范围以对应项目内的说明为准。',
         },
         {
           question: '新项目什么时候出现？',
@@ -402,7 +402,7 @@ export const LOCALES = {
         {
           question: '主站會收集我的資料嗎？',
           answer:
-            '首頁本身不要求登入，也不使用跨專案帳號、廣告追蹤或追蹤 Cookie。各子專案可能為了正常運作處理必要資料，具體範圍以對應專案內的說明為準。',
+            '首頁不要求登入，也不設置跨專案帳號；首頁使用 PVUV 進行頁面造訪統計，以了解造訪情況。該服務可能透過 Cookie 或本機儲存寫入隨機造訪識別碼。各子專案會獨立處理運作所需資料，具體範圍以對應專案內的說明為準。',
         },
         {
           question: '新專案什麼時候出現？',
@@ -607,7 +607,7 @@ export const LOCALES = {
         {
           question: 'Does the homepage collect my data?',
           answer:
-            'The homepage requires no login and uses no cross-project accounts, advertising, or tracking cookies. Individual projects may process necessary data to work; their own pages explain what they handle.',
+            'The homepage requires no login and has no cross-project accounts. It uses PVUV for page-view analytics to understand traffic. PVUV may store a random visitor identifier in cookies or local storage. Individual projects process their own operational data as described on their pages.',
         },
         {
           question: 'When will something new appear?',

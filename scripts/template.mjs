@@ -12,6 +12,10 @@ const jsonForHtml = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 const hrefFor = (url) => esc(url);
 
+const pvuvAnalyticsTag = `<script defer src="https://www.pvuv.ai/f.js"
+        data-site="K7Ev7rzC"
+        data-api="https://in.pvuv.ai"></script>`;
+
 const iconArrow = `
   <svg class="icon icon-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
     <path d="M4.25 11.75 11.75 4.25M5.5 4.25h6.25V10.5" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
@@ -586,6 +590,7 @@ function head(locale, cssVersion, jsVersion) {
 
     ${fontPreloads}
     <link rel="stylesheet" href="/assets/site.css?v=${cssVersion}">
+    ${pvuvAnalyticsTag}
     ${structuredData(locale)}`;
 }
 
@@ -621,6 +626,7 @@ export function render404(cssVersion = '404') {
   <meta name="theme-color" content="#f3ede1">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css?v=${cssVersion}">
+  ${pvuvAnalyticsTag}
 </head>
 <body id="top" class="not-found-page">
   <main class="not-found" tabindex="-1">

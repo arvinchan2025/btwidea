@@ -6,7 +6,7 @@
 
 - btwidea.com is an index and introduction site for independent PoCs (proof-of-concept projects).
 - No login is required. There are no cross-project accounts.
-- The homepage does not use advertising or tracking cookies.
+- The homepage loads PVUV for page-view analytics; PVUV may use first-party cookies or local storage for a random visitor identifier. There is no login or cross-project account system.
 - Each project lives on its own subdomain with its own data boundary. Read each project's own page for its data practices and rules.
 - Languages: English (default, at the root URL), Simplified Chinese, Traditional Chinese.
 

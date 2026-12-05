@@ -10,7 +10,7 @@ A warm, lightweight home for small ideas incubated at **btwidea.com**. The homep
 - English at the root URL (`/`) as the default, with a visible language switch to the two Chinese editions and a persisted language preference.
 - Three crawlable language URLs (`/`, `/zh-cn/`, `/zh-tw/`) with canonical tags, `hreflang`, localized metadata, Open Graph / Twitter cards, and JSON-LD (`WebSite`, `WebPage`, `ItemList`, `FAQPage`).
 - `robots.txt`, `sitemap.xml`, `llms.txt`, a web manifest, favicon, apple touch icon, and a custom 404 page.
-- Two self-hosted variable Latin fonts and a subset of Noto Serif SC. No font or analytics requests leave the site.
+- Two self-hosted variable Latin fonts and a subset of Noto Serif SC. Fonts and imagery are first-party; PVUV page-view analytics is the only third-party runtime request.
 - A single optimized project preview image (`assets/pinewhisper-tree.webp`, ~23 KB).
 - Deployed as a Cloudflare Worker with static assets on the `btwidea.com` custom domain; HTTP traffic is permanently redirected to HTTPS.
 
@@ -42,7 +42,7 @@ It checks:
 - Keyboard skip link and focus handling
 - WCAG checks through axe-core
 - Metadata, canonical URLs, `hreflang`, social cards, and JSON-LD
-- The default English root, language preference persistence, manual language routing, and the custom 404 page
+- The default English root, language preference persistence, manual language routing, PVUV presence, and the custom 404 page
 
 ## Project structure
 
@@ -133,7 +133,9 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 
 ## Notes
 
-- There is no analytics, account system, cookie banner, browser-language redirect, or third-party script; only an explicitly saved language preference can reroute the unprefixed entry page.
+- There is no account system or browser-language redirect; PVUV page-view analytics is the only third-party runtime service, and only an explicitly saved language preference can reroute the unprefixed entry page.
+- PVUV may use first-party cookies or local storage for a random visitor identifier; the homepage FAQ discloses this.
+- No CSP or `_headers` policy is currently configured. If a CSP is added, allow `https://www.pvuv.ai` in `script-src` and `https://in.pvuv.ai` in `connect-src`.
 - The production apex domain is served entirely over HTTPS; plain HTTP receives a `301` redirect.
-- The homepage makes no non-local network requests on load.
+- The local end-to-end suite stubs the external PVUV script so test runs do not create analytics traffic.
 - The “2027 Wish Jar” card is deliberately a concept preview with no release date.

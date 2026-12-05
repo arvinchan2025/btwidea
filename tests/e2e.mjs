@@ -15,6 +15,19 @@ const { port } = server.address();
 const base = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch();
 
+async function newTestContext(options = {}) {
+  const context = await browser.newContext(options);
+  await context.route('https://www.pvuv.ai/f.js', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript; charset=utf-8',
+      body: '/* PVUV analytics stub for tests. */',
+    }),
+  );
+  await context.route('https://in.pvuv.ai/**', (route) => route.abort());
+  return context;
+}
+
 let passed = 0;
 const failures = [];
 
@@ -91,7 +104,7 @@ try {
   console.log(`\nbtwidea local site check · ${base}`);
 
   for (const target of pages) {
-    const context = await browser.newContext({
+    const context = await newTestContext({
       viewport: { width: 1440, height: 1000 },
       locale: target.locale,
       reducedMotion: 'no-preference',
@@ -261,6 +274,12 @@ try {
           ogImage: read('meta[property="og:image"]'),
           twitterCard: read('meta[name="twitter:card"]'),
           lang: document.documentElement.lang,
+          analytics: [...document.querySelectorAll('script[src="https://www.pvuv.ai/f.js"]')].map((script) => ({
+            site: script.getAttribute('data-site'),
+            api: script.getAttribute('data-api'),
+            defer: script.defer,
+            inHead: script.parentElement === document.head,
+          })),
           types: (ld['@graph'] || []).map((entry) => entry['@type']),
           faqCount: (ld['@graph'] || []).find((entry) => entry['@type'] === 'FAQPage')?.mainEntity?.length || 0,
         };
@@ -275,6 +294,7 @@ try {
       assert.equal(meta.ogImage, SITE.ogImage);
       assert.equal(meta.twitterCard, 'summary_large_image');
       assert.equal(meta.lang, expected.htmlLang);
+      assert.deepEqual(meta.analytics, [{ site: 'K7Ev7rzC', api: 'https://in.pvuv.ai', defer: true, inHead: true }]);
       assert.deepEqual(new Set(meta.types), new Set(['WebSite', 'WebPage', 'ItemList', 'FAQPage']));
       assert.equal(meta.faqCount, expected.guide.faqs.length);
       assert.deepEqual(
@@ -375,7 +395,7 @@ try {
   });
 
   await check('404 page', async () => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
+    const context = await newTestContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
     const page = await context.newPage();
     const errors = attachErrorTracking(page);
     const response = await page.goto(`${base}/this-page-does-not-exist`, { waitUntil: 'networkidle' });
@@ -383,13 +403,18 @@ try {
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
     assert.match(await page.title(), /404/);
     assert.equal(await page.locator('a[href="/"]').count() > 0, true);
+    assert.equal(await page.locator('script[data-site="K7Ev7rzC"]').count(), 1);
+    assert.equal(
+      await page.locator('script[data-site="K7Ev7rzC"]').evaluate((script) => script.defer && script.parentElement === document.head),
+      true,
+    );
     assert.deepEqual(errors.filter((error) => !error.includes('404')), []);
     await context.close();
   });
 
   await check('English is the default for first-time visitors at /', async () => {
     for (const locale of ['en-US', 'zh-CN', 'zh-TW', 'zh-HK', 'ja-JP']) {
-      const context = await browser.newContext({ locale });
+      const context = await newTestContext({ locale });
       const page = await context.newPage();
       await page.goto(`${base}/`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(100);
@@ -401,7 +426,7 @@ try {
   });
 
   await check('language switch routes and preference persistence', async () => {
-    const context = await browser.newContext({ locale: 'en-US' });
+    const context = await newTestContext({ locale: 'en-US' });
     const page = await context.newPage();
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
     assert.equal(await page.locator('.lang-switch a[data-lang="en"]').getAttribute('aria-current'), 'page');
@@ -453,7 +478,7 @@ try {
     const { mkdir } = await import('node:fs/promises');
     await mkdir(join(root, '.tmp'), { recursive: true });
     for (const target of pages) {
-      const context = await browser.newContext({
+      const context = await newTestContext({
         viewport: { width: 1440, height: 1000 },
         locale: target.locale,
       });
