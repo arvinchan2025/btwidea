@@ -1,0 +1,12 @@
+node_modules/
+.tmp/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+dist/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars

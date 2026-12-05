@@ -1,0 +1,29 @@
+# btwidea
+
+> btwidea.com is a small, multilingual greenhouse for lightweight ideas: no-login toys and useful little tools that are quick to try and easy to share. The current featured project is PineWhisper.
+
+## Key facts
+
+- btwidea.com is an index and introduction site for independent PoCs (proof-of-concept projects).
+- No login is required. There are no cross-project accounts.
+- The homepage does not use advertising or tracking cookies.
+- Each project lives on its own subdomain with its own data boundary. Read each project's own page for its data practices and rules.
+- Languages: English (default, at the root URL), Simplified Chinese, Traditional Chinese.
+
+## Projects
+
+- [PineWhisper](https://pinewhisper.btwidea.com/): A no-login illustrated Christmas tree. Hosts grow a tree in about ten seconds; friends hang a charm and leave a sealed whisper. Whispers unlock on 25 December 2026 at 00:00 UTC. Public PNG posters and looping GIFs are supported.
+- 2027 New Year Wish Jar: An upcoming concept; no release date has been announced.
+
+## Language versions
+
+- [English](https://btwidea.com/)
+- [Simplified Chinese](https://btwidea.com/zh-cn/)
+- [Traditional Chinese](https://btwidea.com/zh-tw/)
+
+## Contact
+
+- Email: hello@btwidea.com
+- Project feedback and ideas are welcome.
+
+Last updated: 2026-12-05

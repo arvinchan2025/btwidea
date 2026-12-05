@@ -1,0 +1,20 @@
+{
+  "name": "btwidea-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A warm, no-login index for lightweight ideas incubated at btwidea.com.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node tests/e2e.mjs",
+    "pack": "node scripts/pack.mjs",
+    "deploy:dry": "npm run build && node scripts/pack.mjs && wrangler deploy --dry-run",
+    "deploy": "npm run build && node scripts/pack.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.2",
+    "wrangler": "^4.86.0"
+  }
+}
