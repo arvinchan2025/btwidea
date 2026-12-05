@@ -3,6 +3,8 @@ export const SITE = {
   email: 'hello@btwidea.com',
   pineWhisperUrl: 'https://pinewhisper.btwidea.com/',
   pineWhisperName: 'PineWhisper',
+  wishJarUrl: 'https://wishjar.btwidea.com/',
+  wishJarName: 'New Year Wish Jar',
   previewImage: '/assets/pinewhisper-tree.webp',
   previewImageWidth: 900,
   previewImageHeight: 1078,
@@ -24,13 +26,13 @@ export const LOCALES = {
     meta: {
       title: 'btwidea — 顺手孵化的轻量创意实验场',
       description:
-        'btwidea.com 是一个免登录的轻量创意实验场。当前主打 PineWhisper：十秒种一棵会保守秘密的树，把好友的挂件和密语封存到 2026 年 12 月 25 日。',
+        'btwidea.com 是一个免登录的轻量创意实验场。这里有 PineWhisper，一棵会保守秘密的圣诞树；也有 New Year Wish Jar，一个把愿望封存到 2027 年的罐子。',
       ogTitle: 'btwidea — 小点子，也值得好好长大',
       ogDescription:
-        '一个小而认真的创意实验场。免登录，打开即用。当前主打：PineWhisper，一棵替你保守秘密的树。',
+        '一个小而认真的创意实验场。免登录，打开即用。正在生长：PineWhisper 与 New Year Wish Jar。',
       ogImageAlt:
         'btwidea 的分享卡片：暖米色背景上写着“Small ideas, carefully grown.”，旁边是一棵挂满小挂件、树顶发光的圣诞树。',
-      keywords: 'btwidea, PineWhisper, 轻量创意, 创意实验场, 免登录, 圣诞树, 2027 跨年许愿罐',
+      keywords: 'btwidea, PineWhisper, New Year Wish Jar, 轻量创意, 创意实验场, 免登录, 圣诞树, 许愿罐',
     },
     ui: {
       skip: '跳到主要内容',
@@ -67,10 +69,10 @@ export const LOCALES = {
           },
           {
             number: '02',
-            name: '2027 跨年许愿罐',
-            description: '一个还在成形的容器',
-            state: '筹备中',
-            status: 'soon',
+            name: 'New Year Wish Jar',
+            description: '把愿望折进 2027 的第一束光',
+            state: '已上线',
+            status: 'live',
           },
           {
             number: '03',
@@ -103,7 +105,7 @@ export const LOCALES = {
     ],
     projects: {
       eyebrow: 'PROJECTS / 正在生长',
-      title: ['一个已经长成，', '几个还在发芽。'],
+      title: ['两个已经长成，', '还有位置等新芽。'],
       note:
         '轻量，不代表敷衍。每个项目都从一个明确的小念头出发，做到真正好用、好玩，才让它与大家见面。',
       featured: {
@@ -147,13 +149,19 @@ export const LOCALES = {
       cards: [
         {
           number: 'NO. 002',
-          eyebrow: '筹备中',
-          title: '2027 跨年许愿罐',
+          eyebrow: '已上线',
+          title: 'New Year Wish Jar',
+          project: 'wishjar',
           description:
-            '替那些还没来得及说出口的愿望，留一个轻巧的容器。等新年的第一束光，再一起打开。',
-          state: '概念打磨中',
-          status: 'soon',
+            '把今晚的愿望写进纸里，收进一个属于 2027 的罐子。无需登录，无需邮箱；等新年的第一束光，一起打开。',
+          state: '已上线 · 免费使用',
+          status: 'live',
           art: 'jar',
+          action: {
+            label: '打开愿望罐',
+            href: `${SITE.wishJarUrl}zh-cn`,
+            external: true,
+          },
         },
         {
           number: 'NO. 003',
@@ -211,6 +219,9 @@ export const LOCALES = {
       contactLead: '有一颗种子？',
       contactText: '把它丢进邮箱，我们一起看看能长出什么。',
       backTop: '回到顶部',
+      privacy: '隐私政策',
+      terms: '服务条款',
+      legalLabel: '站点法律信息',
       note: '独立小站 · 各自成篇 · 保持好奇',
       copyright: '© {year} btwidea.com',
     },
@@ -229,13 +240,13 @@ export const LOCALES = {
     meta: {
       title: 'btwidea — 順手孵化的輕量創意實驗場',
       description:
-        'btwidea.com 是一個免登入的輕量創意實驗場。目前主打 PineWhisper：十秒種一棵會保守秘密的樹，把好友的掛飾和密語封存到 2026 年 12 月 25 日。',
+        'btwidea.com 是一個免登入的輕量創意實驗場。這裡有 PineWhisper，一棵會保守秘密的聖誕樹；也有 New Year Wish Jar，一個把願望封存到 2027 年的罐子。',
       ogTitle: 'btwidea — 小點子，也值得好好長大',
       ogDescription:
-        '一個小而認真的創意實驗場。免登入，打開即用。目前主打：PineWhisper，一棵替你保守秘密的樹。',
+        '一個小而認真的創意實驗場。免登入，打開即用。正在生長：PineWhisper 與 New Year Wish Jar。',
       ogImageAlt:
         'btwidea 的分享卡片：暖米色背景上寫著「Small ideas, carefully grown.」，旁邊是一棵掛滿小掛飾、樹頂發光的聖誕樹。',
-      keywords: 'btwidea, PineWhisper, 輕量創意, 創意實驗場, 免登入, 聖誕樹, 2027 跨年許願罐',
+      keywords: 'btwidea, PineWhisper, New Year Wish Jar, 輕量創意, 創意實驗場, 免登入, 聖誕樹, 許願罐',
     },
     ui: {
       skip: '跳至主要內容',
@@ -272,10 +283,10 @@ export const LOCALES = {
           },
           {
             number: '02',
-            name: '2027 跨年許願罐',
-            description: '一個還在成形的容器',
-            state: '籌備中',
-            status: 'soon',
+            name: 'New Year Wish Jar',
+            description: '把願望摺進 2027 的第一束光',
+            state: '已上線',
+            status: 'live',
           },
           {
             number: '03',
@@ -308,7 +319,7 @@ export const LOCALES = {
     ],
     projects: {
       eyebrow: 'PROJECTS / 正在生長',
-      title: ['一個已經長成，', '幾個還在發芽。'],
+      title: ['兩個已經長成，', '還有位置等新芽。'],
       note:
         '輕量，不代表敷衍。每個專案都從一個明確的小念頭出發，做到真正好用、好玩，才讓它與大家見面。',
       featured: {
@@ -352,13 +363,19 @@ export const LOCALES = {
       cards: [
         {
           number: 'NO. 002',
-          eyebrow: '籌備中',
-          title: '2027 跨年許願罐',
+          eyebrow: '已上線',
+          title: 'New Year Wish Jar',
+          project: 'wishjar',
           description:
-            '替那些還來不及說出口的願望，留一個輕巧的容器。等新年的第一束光，再一起打開。',
-          state: '概念打磨中',
-          status: 'soon',
+            '把今晚的願望寫進紙裡，收進一個屬於 2027 的罐子。無需登入，無需電子郵件；等新年的第一束光，一起打開。',
+          state: '已上線 · 免費使用',
+          status: 'live',
           art: 'jar',
+          action: {
+            label: '打開許願罐',
+            href: `${SITE.wishJarUrl}zh-tw`,
+            external: true,
+          },
         },
         {
           number: 'NO. 003',
@@ -416,6 +433,9 @@ export const LOCALES = {
       contactLead: '有一顆種子？',
       contactText: '把它丟進信箱，我們一起看看能長出什麼。',
       backTop: '回到頂部',
+      privacy: '隱私政策',
+      terms: '服務條款',
+      legalLabel: '站點法律資訊',
       note: '獨立小站 · 各自成篇 · 保持好奇',
       copyright: '© {year} btwidea.com',
     },
@@ -434,13 +454,13 @@ export const LOCALES = {
     meta: {
       title: 'btwidea — a small greenhouse for light ideas',
       description:
-        'btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper: grow a tree that keeps secrets until 25 December 2026.',
+        'btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper, a tree that keeps secrets, and New Year Wish Jar, a paper jar sealed until 2027.',
       ogTitle: 'btwidea — small ideas, carefully grown',
       ogDescription:
-        'A small, careful greenhouse for light ideas. No logins, no waiting. Currently growing: PineWhisper, a tree that keeps secrets.',
+        'A small, careful greenhouse for light ideas. No logins, no waiting. Now live: PineWhisper and New Year Wish Jar.',
       ogImageAlt:
         'The btwidea share card: “Small ideas, carefully grown.” on a warm paper background beside a glowing Christmas tree covered in tiny charms.',
-      keywords: 'btwidea, PineWhisper, small ideas, creative experiments, no-login, Christmas tree, 2027 wish jar',
+      keywords: 'btwidea, PineWhisper, New Year Wish Jar, small ideas, creative experiments, no-login, Christmas tree, wish jar',
     },
     ui: {
       skip: 'Skip to main content',
@@ -477,10 +497,10 @@ export const LOCALES = {
           },
           {
             number: '02',
-            name: '2027 New Year Wish Jar',
-            description: 'The next little container',
-            state: 'Soon',
-            status: 'soon',
+            name: 'New Year Wish Jar',
+            description: 'A wish folded into the first light of 2027',
+            state: 'Live',
+            status: 'live',
           },
           {
             number: '03',
@@ -513,7 +533,7 @@ export const LOCALES = {
     ],
     projects: {
       eyebrow: 'PROJECTS / NOW GROWING',
-      title: ['One has grown.', 'A few are sprouting.'],
+      title: ['Two have grown.', 'Room for what sprouts next.'],
       note:
         'Lightweight does not mean half-finished. Every project starts with one clear little idea, and keeps going until it genuinely works.',
       featured: {
@@ -557,13 +577,19 @@ export const LOCALES = {
       cards: [
         {
           number: 'NO. 002',
-          eyebrow: 'Sprouting',
-          title: '2027 New Year Wish Jar',
+          eyebrow: 'Live',
+          title: 'New Year Wish Jar',
+          project: 'wishjar',
           description:
-            'A small container for the wishes that arrived too late to say out loud — sealed on New Year’s Eve, opened with the first light of 2027.',
-          state: 'Still taking shape',
-          status: 'soon',
+            'Fold tonight’s wish into paper and tuck it into a jar for 2027. No sign-up, no email; it opens with the first light of the new year.',
+          state: 'Live · Free to use',
+          status: 'live',
           art: 'jar',
+          action: {
+            label: 'Open the wish jar',
+            href: SITE.wishJarUrl,
+            external: true,
+          },
         },
         {
           number: 'NO. 003',
@@ -621,6 +647,9 @@ export const LOCALES = {
       contactLead: 'Got a seed?',
       contactText: 'Drop it in the inbox. Let’s see what grows.',
       backTop: 'Back to top',
+      privacy: 'Privacy',
+      terms: 'Terms',
+      legalLabel: 'Legal',
       note: 'Independent little worlds · Kept curious',
       copyright: '© {year} btwidea.com',
     },

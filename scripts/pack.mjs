@@ -14,7 +14,7 @@ const files = [
   'site.webmanifest',
 ];
 
-const directories = ['assets', 'zh-cn', 'zh-tw'];
+const directories = ['assets', 'zh-cn', 'zh-tw', 'privacy', 'terms'];
 
 await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });

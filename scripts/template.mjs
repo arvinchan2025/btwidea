@@ -12,6 +12,8 @@ const jsonForHtml = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 const hrefFor = (url) => esc(url);
 
+const legalPath = (locale, kind) => `${locale.path}${kind}/`;
+
 const pvuvAnalyticsTag = `<script defer src="https://www.pvuv.ai/f.js"
         data-site="K7Ev7rzC"
         data-api="https://in.pvuv.ai"></script>`;
@@ -266,7 +268,11 @@ function projectCard(locale, card) {
         </span>
         ${
           card.action
-            ? `<a class="text-link" href="${hrefFor(card.action.href)}">${esc(card.action.label)} ${iconArrow}</a>`
+            ? `<a class="text-link" href="${hrefFor(card.action.href)}"${
+                card.action.external ? ' target="_blank" rel="noopener noreferrer"' : ''
+              }>${esc(card.action.label)}${iconArrow}${
+                card.action.external ? `<span class="sr-only"> ${esc(locale.ui.newTab)}</span>` : ''
+              }</a>`
             : `<span class="grow-card-mark" aria-hidden="true">${iconSpark}</span>`
         }
       </div>
@@ -424,7 +430,14 @@ function footer(locale) {
       </div>
 
       <div class="container footer-bottom">
-        <span data-copyright="${esc(f.copyright)}">${esc(f.copyright.replace('{year}', String(year)))}</span>
+        <div class="footer-meta">
+          <span data-copyright="${esc(f.copyright)}">${esc(f.copyright.replace('{year}', String(year)))}</span>
+          <nav class="footer-legal" aria-label="${esc(f.legalLabel)}">
+            <a href="${hrefFor(legalPath(locale, 'privacy'))}">${esc(f.privacy)}</a>
+            <span aria-hidden="true">·</span>
+            <a href="${hrefFor(legalPath(locale, 'terms'))}">${esc(f.terms)}</a>
+          </nav>
+        </div>
         <span class="footer-note">${esc(f.note)}</span>
         <a class="back-top" href="#top">${esc(f.backTop)} <span aria-hidden="true">↑</span></a>
       </div>
@@ -435,6 +448,7 @@ function structuredData(locale) {
   const pageUrl = `${SITE.url}${locale.path}`;
   const websiteId = `${SITE.url}/#website`;
   const webPageId = `${pageUrl}#webpage`;
+  const wishJarCard = locale.projects.cards.find((card) => card.project === 'wishjar');
   const graph = [
     {
       '@type': 'WebSite',
@@ -478,6 +492,27 @@ function structuredData(locale) {
             browserRequirements: 'Requires JavaScript.',
             inLanguage: ['en', 'zh-CN', 'zh-Hant'],
             image: `${SITE.url}${SITE.previewImage}`,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
+            isPartOf: { '@id': websiteId },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'WebApplication',
+            name: SITE.wishJarName,
+            url: SITE.wishJarUrl,
+            description: wishJarCard?.description,
+            applicationCategory: 'LifestyleApplication',
+            operatingSystem: 'Any',
+            browserRequirements: 'Requires JavaScript.',
+            inLanguage: ['en', 'es', 'zh-CN', 'zh-Hant'],
+            image: 'https://wishjar.btwidea.com/og-wishjar.png',
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -607,6 +642,162 @@ export function renderPage(locale, cssVersion, jsVersion) {
     ${principles(locale)}
     ${projects(locale)}
     ${guide(locale)}
+  </main>
+  ${footer(locale)}
+  <script src="/assets/site.js?v=${jsVersion}" defer></script>
+</body>
+</html>
+`;
+}
+
+
+function legalLanguageSwitch(locale, kind) {
+  return `
+    <nav class="lang-switch" aria-label="${esc(locale.ui.languageLabel)}">
+      ${LOCALE_ORDER.map((code) => {
+        const item = LOCALES[code];
+        const current = code === locale.code;
+        const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
+        return `<a href="${hrefFor(legalPath(item, kind))}" hreflang="${hreflang}" lang="${item.htmlLang}" data-lang="${code}" aria-label="${esc(item.shortLabel)} · ${esc(item.label)}"${
+          current ? ' aria-current="page"' : ''
+        }>${esc(item.shortLabel)}</a>`;
+      }).join('')}
+    </nav>`;
+}
+
+function legalHead(locale, kind, page, cssVersion) {
+  const pageUrl = `${SITE.url}${legalPath(locale, kind)}`;
+  const alternates = LOCALE_ORDER.map((code) => {
+    const item = LOCALES[code];
+    const hreflang = code === 'zh-TW' ? 'zh-Hant' : code;
+    return `<link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${legalPath(item, kind)}">`;
+  }).join('\n    ');
+  const ogAlternates = LOCALE_ORDER.filter((code) => code !== locale.code)
+    .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
+    .join('\n    ');
+  const fontPreloads =
+    locale.code === 'en'
+      ? `<link rel="preload" href="/assets/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>`
+      : `<link rel="preload" href="/assets/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>`;
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.metaTitle,
+    url: pageUrl,
+    description: page.metaDescription,
+    inLanguage: locale.htmlLang,
+    dateModified: '2026-12-05',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+  };
+
+  return `
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>${esc(page.metaTitle)}</title>
+    <meta name="description" content="${esc(page.metaDescription)}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="application-name" content="btwidea">
+    <meta name="apple-mobile-web-app-title" content="btwidea">
+    <meta name="theme-color" content="#f3ede1">
+    <meta name="color-scheme" content="light">
+
+    <link rel="canonical" href="${pageUrl}">
+    ${alternates}
+    <link rel="alternate" hreflang="x-default" href="${SITE.url}${legalPath(LOCALES.en, kind)}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="btwidea">
+    <meta property="og:locale" content="${locale.ogLocale}">
+    ${ogAlternates}
+    <meta property="og:url" content="${pageUrl}">
+    <meta property="og:title" content="${esc(page.metaTitle)}">
+    <meta property="og:description" content="${esc(page.metaDescription)}">
+    <meta property="og:image" content="${SITE.ogImage}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${esc(locale.meta.ogImageAlt)}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${esc(page.metaTitle)}">
+    <meta name="twitter:description" content="${esc(page.metaDescription)}">
+    <meta name="twitter:image" content="${SITE.ogImage}">
+    <meta name="twitter:image:alt" content="${esc(locale.meta.ogImageAlt)}">
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    ${fontPreloads}
+    <link rel="stylesheet" href="/assets/site.css?v=${cssVersion}">
+    ${pvuvAnalyticsTag}
+    <script type="application/ld+json">${jsonForHtml(schema)}</script>`;
+}
+
+export function renderLegalPage(locale, kind, page, cssVersion, jsVersion) {
+  const sections = page.sections
+    .map(
+      (section, index) => `
+      <section class="legal-section">
+        <span class="legal-section-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <div class="legal-prose">
+          <h2>${esc(section.title)}</h2>
+          ${section.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}
+          ${
+            section.bullets?.length
+              ? `<ul>${section.bullets.map((bullet) => `<li>${esc(bullet)}</li>`).join('')}</ul>`
+              : ''
+          }
+        </div>
+      </section>`,
+    )
+    .join('');
+
+  return `<!doctype html>
+<html lang="${locale.htmlLang}">
+<head>${legalHead(locale, kind, page, cssVersion)}
+</head>
+<body id="top" class="legal-body">
+  <a class="skip-link" href="#main">${esc(locale.ui.skip)}</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="${hrefFor(locale.path)}" aria-label="${esc(locale.ui.homeLabel)}">
+        <span class="brand-mark">${brandMark}</span>
+        <span class="brand-name">btwidea</span>
+      </a>
+      <div class="header-tools">
+        ${legalLanguageSwitch(locale, kind)}
+        <a class="header-cta" href="${hrefFor(locale.path)}">
+          <span>${esc(page.backHome)}</span>
+          ${iconArrow}
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="legal-main">
+    <div class="container legal-shell">
+      <header class="legal-head">
+        <p class="eyebrow">${esc(page.eyebrow)}</p>
+        <h1 class="legal-title">${esc(page.title)}</h1>
+        <p class="legal-lede">${esc(page.intro)}</p>
+        <p class="legal-updated">${esc(page.updatedLabel)} · ${esc(page.updated)}</p>
+      </header>
+
+      <div class="legal-sections">
+        ${sections}
+      </div>
+
+      <aside class="legal-contact">
+        <p class="legal-contact-kicker">${esc(page.contactTitle)}</p>
+        <p>${esc(page.contactText)}</p>
+        <a class="email-link" href="mailto:${SITE.email}">
+          <span>${esc(SITE.email)}</span>${iconArrow}
+        </a>
+      </aside>
+    </div>
   </main>
   ${footer(locale)}
   <script src="/assets/site.js?v=${jsVersion}" defer></script>

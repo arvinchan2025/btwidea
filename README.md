@@ -7,6 +7,8 @@ A warm, lightweight home for small ideas incubated at **btwidea.com**. The homep
 ## What is included
 
 - A custom, dependency-free static homepage in Simplified Chinese, Traditional Chinese, and English.
+- Two live projects: PineWhisper and [New Year Wish Jar](https://wishjar.btwidea.com/).
+- Indexable, static Privacy Policy and Terms of Service pages in all three languages.
 - English at the root URL (`/`) as the default, with a visible language switch to the two Chinese editions and a persisted language preference.
 - Three crawlable language URLs (`/`, `/zh-cn/`, `/zh-tw/`) with canonical tags, `hreflang`, localized metadata, Open Graph / Twitter cards, and JSON-LD (`WebSite`, `WebPage`, `ItemList`, `FAQPage`).
 - `robots.txt`, `sitemap.xml`, `llms.txt`, a web manifest, favicon, apple touch icon, and a custom 404 page.
@@ -51,6 +53,9 @@ It checks:
 ├── index.html               # Generated: English / (default)
 ├── zh-cn/index.html         # Generated: Simplified Chinese /zh-cn/
 ├── zh-tw/index.html         # Generated: Traditional Chinese /zh-tw/
+├── privacy/, terms/         # Generated: English legal pages
+├── zh-cn/privacy/, zh-cn/terms/
+├── zh-tw/privacy/, zh-tw/terms/
 ├── assets/
 │   ├── site.css
 │   ├── site.js
@@ -64,7 +69,8 @@ It checks:
 ├── src/worker.js            # Cloudflare Worker: HTTP→HTTPS + asset serving
 ├── scripts/
 │   ├── content.mjs          # Copy, links, project cards, metadata
-│   ├── template.mjs         # HTML structure and structured data
+│   ├── legal.mjs            # Localized privacy and terms copy
+│   ├── template.mjs         # HTML structure, legal pages, and structured data
 │   ├── build.mjs            # Generates pages, sitemap, robots, llms.txt
 │   ├── pack.mjs             # Builds the deployment-only dist/ folder
 │   ├── server.mjs           # Tiny local static server
@@ -103,6 +109,9 @@ Post-deploy checks used:
 - `https://btwidea.com/` (English, no suffix)
 - `https://btwidea.com/zh-cn/`
 - `https://btwidea.com/zh-tw/`
+- `https://btwidea.com/privacy/` and `https://btwidea.com/terms/`
+- localized legal routes under `/zh-cn/` and `/zh-tw/`
+- `https://wishjar.btwidea.com/`
 - HTTP apex redirects to HTTPS with `301`
 - Unknown routes return the custom 404 page with status `404`
 - `/en/` is not published
@@ -138,4 +147,4 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 - No CSP or `_headers` policy is currently configured. If a CSP is added, allow `https://www.pvuv.ai` in `script-src` and `https://in.pvuv.ai` in `connect-src`.
 - The production apex domain is served entirely over HTTPS; plain HTTP receives a `301` redirect.
 - The local end-to-end suite stubs the external PVUV script so test runs do not create analytics traffic.
-- The “2027 Wish Jar” card is deliberately a concept preview with no release date.
+- New Year Wish Jar is now live at `https://wishjar.btwidea.com/`; the hub links to it as a separate project with its own data boundary.

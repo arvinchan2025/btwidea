@@ -52,6 +52,7 @@ const pages = [
 const viewports = [
   { name: 'desktop', width: 1440, height: 1000 },
   { name: 'tablet', width: 768, height: 900 },
+  { name: 'mobile-375', width: 375, height: 812 },
   { name: 'mobile', width: 390, height: 844 },
   { name: 'small-mobile', width: 320, height: 720 },
 ];
@@ -281,6 +282,9 @@ try {
             inHead: script.parentElement === document.head,
           })),
           types: (ld['@graph'] || []).map((entry) => entry['@type']),
+          projectNames: ((ld['@graph'] || []).find((entry) => entry['@type'] === 'ItemList')?.itemListElement || [])
+            .map((entry) => entry.item?.name)
+            .filter(Boolean),
           faqCount: (ld['@graph'] || []).find((entry) => entry['@type'] === 'FAQPage')?.mainEntity?.length || 0,
         };
       });
@@ -296,6 +300,7 @@ try {
       assert.equal(meta.lang, expected.htmlLang);
       assert.deepEqual(meta.analytics, [{ site: 'K7Ev7rzC', api: 'https://in.pvuv.ai', defer: true, inHead: true }]);
       assert.deepEqual(new Set(meta.types), new Set(['WebSite', 'WebPage', 'ItemList', 'FAQPage']));
+      assert.deepEqual(new Set(meta.projectNames), new Set(['PineWhisper', 'New Year Wish Jar']));
       assert.equal(meta.faqCount, expected.guide.faqs.length);
       assert.deepEqual(
         new Set(meta.alternates.map((item) => item.hreflang)),
@@ -317,6 +322,20 @@ try {
       assert.ok(
         pineLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
         'PineWhisper links should open safely in a new tab',
+      );
+      const wishJarLinks = links.filter((link) => link.href?.startsWith(SITE.wishJarUrl.replace(/\/$/, '')));
+      assert.ok(wishJarLinks.length >= 1, 'expected a route into New Year Wish Jar');
+      assert.ok(
+        wishJarLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
+        'New Year Wish Jar links should open safely in a new tab',
+      );
+      assert.ok(
+        links.some((link) => link.href === `${expected.path}privacy/`),
+        'missing localized privacy footer link',
+      );
+      assert.ok(
+        links.some((link) => link.href === `${expected.path}terms/`),
+        'missing localized terms footer link',
       );
       assert.ok(links.some((link) => link.href === `mailto:${SITE.email}`), 'missing feedback email');
       assert.ok(links.every((link) => !link.href || /^(#|mailto:|https:\/\/|\/)/.test(link.href)), 'unexpected link protocol');
@@ -390,7 +409,11 @@ try {
     for (const code of LOCALE_ORDER) {
       assert.ok(sitemap.includes(`<loc>${SITE.url}${LOCALES[code].path}</loc>`), `sitemap missing ${code}`);
     }
-    assert.match(await (await fetch(`${base}/robots.txt`)).text(), /Sitemap: https:\/\/btwidea\.com\/sitemap\.xml/);
+    const robots = await (await fetch(`${base}/robots.txt`)).text();
+    assert.match(robots, /Sitemap: https:\/\/btwidea\.com\/sitemap\.xml/);
+    for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) {
+      assert.match(robots, new RegExp(`User-agent: ${bot}\\s+Allow: /`), `missing explicit allow group for ${bot}`);
+    }
     assert.match(await (await fetch(`${base}/llms.txt`)).text(), /PineWhisper/);
   });
 
@@ -409,6 +432,41 @@ try {
       true,
     );
     assert.deepEqual(errors.filter((error) => !error.includes('404')), []);
+    await context.close();
+  });
+
+  await check('localized legal pages', async () => {
+    const context = await newTestContext({ viewport: { width: 375, height: 812 }, locale: 'en-US' });
+    const page = await context.newPage();
+    const errors = attachErrorTracking(page);
+
+    for (const code of LOCALE_ORDER) {
+      const locale = LOCALES[code];
+      for (const kind of ['privacy', 'terms']) {
+        const path = `${locale.path}${kind}/`;
+        const response = await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
+        assert.equal(response?.status(), 200, `${path} should respond 200`);
+        assert.equal(await page.locator('html').getAttribute('lang'), locale.htmlLang);
+        assert.match(await page.title(), new RegExp(kind === 'privacy' ? 'Privacy|隐私|隱私' : 'Terms|条款|條款'));
+        assert.equal(
+          await page.locator('link[rel="canonical"]').getAttribute('href'),
+          `${SITE.url}${path}`,
+        );
+        assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /index/);
+        assert.equal(await page.locator('script[data-site="K7Ev7rzC"]').evaluate((script) => script.parentElement === document.head), true);
+        assert.equal(await page.locator('.footer-legal a').count(), 2);
+        const visibleTextLength = await page.evaluate(() => document.body.innerText.trim().length);
+        assert.ok(visibleTextLength > 800, `${path} has too little visible text (${visibleTextLength})`);
+        assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content').then((value) => Boolean(value)), true);
+        assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content').then((value) => Boolean(value)), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
+      }
+    }
+
+    await page.addScriptTag({ content: axeSource });
+    const axeResult = await page.evaluate(async () => await window.axe.run(document));
+    assert.deepEqual(axeResult.violations.map((violation) => violation.id), []);
+    assert.deepEqual(errors, []);
     await context.close();
   });
 
