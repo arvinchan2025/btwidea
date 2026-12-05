@@ -387,7 +387,7 @@ try {
     await context.close();
   });
 
-  await check('English is the server-independent default at /', async () => {
+  await check('English is the default for first-time visitors at /', async () => {
     for (const locale of ['en-US', 'zh-CN', 'zh-TW', 'zh-HK', 'ja-JP']) {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
@@ -400,7 +400,7 @@ try {
     }
   });
 
-  await check('language switch routes', async () => {
+  await check('language switch routes and preference persistence', async () => {
     const context = await browser.newContext({ locale: 'en-US' });
     const page = await context.newPage();
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
@@ -411,16 +411,37 @@ try {
     assert.equal(new URL(page.url()).pathname, '/zh-cn/');
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN');
     assert.equal(await page.locator('.lang-switch a[data-lang="zh-CN"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'zh-CN');
 
     await page.locator('.lang-switch a[data-lang="zh-TW"]').click();
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, '/zh-tw/');
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hant-TW');
+    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'zh-TW');
 
     await page.locator('.lang-switch a[data-lang="en"]').click();
     await page.waitForLoadState('networkidle');
     assert.equal(new URL(page.url()).pathname, '/');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await page.evaluate(() => localStorage.getItem('btwidea-language')), 'en');
+
+    // A saved non-English choice is applied on a later unprefixed visit.
+    await page.locator('.lang-switch a[data-lang="zh-TW"]').click();
+    await page.waitForLoadState('networkidle');
+    await page.goto(`${base}/?source=test#projects`, { waitUntil: 'networkidle' });
+    assert.equal(page.url(), `${base}/zh-tw/?source=test#projects`);
+
+    // The explicit English choice keeps the default route unprefixed on reload.
+    await page.locator('.lang-switch a[data-lang="en"]').click();
+    await page.waitForLoadState('networkidle');
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+    assert.equal(new URL(page.url()).pathname, '/');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+
+    // A saved preference must not override an explicitly prefixed URL.
+    await page.evaluate(() => localStorage.setItem('btwidea-language', 'zh-TW'));
+    await page.goto(`${base}/zh-cn/`, { waitUntil: 'networkidle' });
+    assert.equal(new URL(page.url()).pathname, '/zh-cn/');
 
     const oldRoute = await fetch(`${base}/en/`);
     assert.equal(oldRoute.status, 404, 'the old /en/ route should not be published');

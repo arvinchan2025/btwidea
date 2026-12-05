@@ -7,7 +7,7 @@ A warm, lightweight home for small ideas incubated at **btwidea.com**. The homep
 ## What is included
 
 - A custom, dependency-free static homepage in Simplified Chinese, Traditional Chinese, and English.
-- English at the root URL (`/`) as the default, with a visible language switch to the two Chinese editions.
+- English at the root URL (`/`) as the default, with a visible language switch to the two Chinese editions and a persisted language preference.
 - Three crawlable language URLs (`/`, `/zh-cn/`, `/zh-tw/`) with canonical tags, `hreflang`, localized metadata, Open Graph / Twitter cards, and JSON-LD (`WebSite`, `WebPage`, `ItemList`, `FAQPage`).
 - `robots.txt`, `sitemap.xml`, `llms.txt`, a web manifest, favicon, apple touch icon, and a custom 404 page.
 - Two self-hosted variable Latin fonts and a subset of Noto Serif SC. No font or analytics requests leave the site.
@@ -42,7 +42,7 @@ It checks:
 - Keyboard skip link and focus handling
 - WCAG checks through axe-core
 - Metadata, canonical URLs, `hreflang`, social cards, and JSON-LD
-- The default English root, manual language routing, and the custom 404 page
+- The default English root, language preference persistence, manual language routing, and the custom 404 page
 
 ## Project structure
 
@@ -117,10 +117,12 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 
 ## Language and URLs
 
-- **English is the default and lives at `/`.** It loads at the bare domain regardless of browser language, with no language suffix.
+- **English is the default and lives at `/`.** It loads at the bare domain with no language suffix; the browser's locale does not override it.
 - Simplified Chinese: `/zh-cn/`
 - Traditional Chinese: `/zh-tw/`
-- Language switching is explicit through the header links. There is no automatic redirect and no stored language preference.
+- Language switching is explicit through the header links. Every switch writes the selected language to `localStorage` under `btwidea-language`.
+- On a later visit to the unprefixed English entry route (`/`), a saved Chinese preference redirects to the corresponding prefixed route, preserving query string and hash. A saved English preference stays on `/`.
+- Explicit prefixed URLs are authoritative and are never redirected based on preference.
 - `/` is the `x-default`; all three pages are statically generated, canonicalised, and independently indexable.
 
 ## Assets and attribution
@@ -131,7 +133,7 @@ Submit `https://btwidea.com/sitemap.xml` in Google Search Console and Bing Webma
 
 ## Notes
 
-- There is no analytics, account system, cookie banner, language redirect, or third-party script.
+- There is no analytics, account system, cookie banner, browser-language redirect, or third-party script; only an explicitly saved language preference can reroute the unprefixed entry page.
 - The production apex domain is served entirely over HTTPS; plain HTTP receives a `301` redirect.
 - The homepage makes no non-local network requests on load.
 - The “2027 Wish Jar” card is deliberately a concept preview with no release date.

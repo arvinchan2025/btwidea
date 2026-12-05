@@ -517,6 +517,26 @@ function head(locale, cssVersion, jsVersion) {
     .map((code) => `<meta property="og:locale:alternate" content="${LOCALES[code].ogLocale}">`)
     .join('\n    ');
 
+  const preferenceRoutes = Object.fromEntries(
+    LOCALE_ORDER.filter((code) => code !== 'en').map((code) => [code, LOCALES[code].path]),
+  );
+
+  const preferenceRedirect =
+    locale.code === 'en'
+      ? `<script>
+      (function () {
+        try {
+          var routes = ${jsonForHtml(preferenceRoutes)};
+          var path = location.pathname;
+          var preference = localStorage.getItem('btwidea-language');
+          if ((path === '/' || path === '/index.html') && routes[preference]) {
+            location.replace(routes[preference] + location.search + location.hash);
+          }
+        } catch (error) {}
+      })();
+    </script>`
+      : '';
+
   const fontPreloads =
     locale.code === 'en'
       ? `<link rel="preload" href="/assets/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin>
@@ -527,6 +547,7 @@ function head(locale, cssVersion, jsVersion) {
   return `
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    ${preferenceRedirect}
     <title>${esc(locale.meta.title)}</title>
     <meta name="description" content="${esc(locale.meta.description)}">
     <meta name="keywords" content="${esc(locale.meta.keywords)}">

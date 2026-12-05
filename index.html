@@ -3,6 +3,18 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script>
+      (function () {
+        try {
+          var routes = {"zh-CN":"/zh-cn/","zh-TW":"/zh-tw/"};
+          var path = location.pathname;
+          var preference = localStorage.getItem('btwidea-language');
+          if ((path === '/' || path === '/index.html') && routes[preference]) {
+            location.replace(routes[preference] + location.search + location.hash);
+          }
+        } catch (error) {}
+      })();
+    </script>
     <title>btwidea — a small greenhouse for light ideas</title>
     <meta name="description" content="btwidea.com is a no-login playground for small, playful, useful ideas. Meet PineWhisper: grow a tree that keeps secrets until 25 December 2026.">
     <meta name="keywords" content="btwidea, PineWhisper, small ideas, creative experiments, no-login, Christmas tree, 2027 wish jar">
@@ -540,6 +552,6 @@
         <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-  <script src="/assets/site.js?v=7691582223" defer></script>
+  <script src="/assets/site.js?v=ff6858ba2a" defer></script>
 </body>
 </html>

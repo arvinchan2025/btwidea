@@ -18,6 +18,16 @@
     window.addEventListener('scroll', requestSync, { passive: true });
   }
 
+  document.querySelectorAll('.lang-switch a[data-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        window.localStorage.setItem('btwidea-language', link.dataset.lang);
+      } catch (error) {
+        // Navigation still works when storage is unavailable.
+      }
+    });
+  });
+
   document.querySelectorAll('[data-copyright]').forEach((node) => {
     const template = node.getAttribute('data-copyright') || '';
     node.textContent = template.replace('{year}', String(new Date().getFullYear()));
