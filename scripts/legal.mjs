@@ -1,145 +1,121 @@
-const UPDATED_EN = '5 December 2026';
-const UPDATED_ZH_CN = '2026 年 12 月 5 日';
-const UPDATED_ZH_TW = '2026 年 12 月 5 日';
+const UPDATED_EN = '20 December 2026';
+const UPDATED_ZH_CN = '2026 年 12 月 20 日';
+const UPDATED_ZH_TW = '2026 年 12 月 20 日';
 
 export const LEGAL = {
   en: {
     privacy: {
       eyebrow: 'PRIVACY / SITE POLICY',
       title: 'Privacy Policy',
-      metaTitle: 'Privacy Policy · btwidea',
+      metaTitle: 'Privacy Policy · BTWIdea',
       metaDescription:
-        'How btwidea.com handles page-view analytics, hosting logs, and the boundaries between its independent projects.',
+        'How btwidea.com handles page-view analytics, hosting logs, email inquiries, and the boundaries between BTWIdea products and experiments.',
       intro:
-        'This policy explains what the btwidea.com index handles, what it leaves to the individual projects, and how you can control the small amount of information involved.',
+        'This policy explains what the btwidea.com studio hub handles, what belongs to separate subdomains, and how you can control the limited information involved.',
       updatedLabel: 'Last updated',
       updated: UPDATED_EN,
-      backHome: 'Back to btwidea',
+      backHome: 'Back to BTWIdea',
       sections: [
         {
           title: 'Scope',
           paragraphs: [
-            'This policy applies to the btwidea.com index and its language pages. It does not apply to independent projects hosted on subdomains such as PineWhisper and New Year Wish Jar. Those projects have their own features, data boundaries, and legal notices, which you should read before using them.',
+            'This policy applies to the btwidea.com studio hub. It does not apply to standalone products or experiments hosted on separate domains or subdomains, including BTWIdea for Odoo (odoo.btwidea.com), PayoutSnap (payoutsnap.com), PineWhisper (timecapsule.btwidea.com), and New Year Wish Jar (wishjar.btwidea.com). Each product maintains its own features, data practices, and legal notices.',
           ],
         },
         {
           title: 'What the hub handles',
           paragraphs: [
-            'The hub does not provide accounts, passwords, profiles, or user submissions. We do not receive the content you create inside a project merely because you arrived from this index.',
-            'Page-view analytics: the hub loads PVUV, a third-party page-view analytics service, using site ID K7Ev7rzC. PVUV may process the page address and title, referrer, browser and device characteristics, display information, an approximate location inferred from the network request, interaction events, and a randomly generated visitor identifier stored in first-party cookies or local storage. We use this information to understand traffic and improve the site.',
-            'Hosting: Cloudflare delivers the site and processes standard request information such as IP address, user agent, timestamps, and security signals. Its handling is governed by Cloudflare’s own policies.',
-            'Email: if you write to hello@btwidea.com, we receive your email address and message so that we can reply.',
+            'The studio hub does not provide user accounts, passwords, profiles, or checkout flows.',
+            'Page-view analytics: the hub loads PVUV, a third-party page-view analytics service, using site ID K7Ev7rzC. PVUV may process the page URL and title, referrer, browser and device characteristics, approximate location inferred from the network request, interaction events, and a randomly generated visitor identifier stored in first-party cookies or local storage.',
+            'Hosting: Cloudflare delivers the site and processes standard request metadata such as IP address, user agent, timestamps, and security signals under Cloudflare’s own policies.',
+            'Email: if you write to hello@btwidea.com (general/partnerships) or support@btwidea.com (Odoo addon support), we receive your email address and message strictly to reply and provide requested assistance.',
           ],
         },
         {
           title: 'Cookies and local storage',
           paragraphs: [
-            'PVUV may set or read first-party cookies and local storage for analytics and visit continuity. The hub does not create account cookies. You can remove these values through your browser settings; clearing them will reset any analytics identifiers held in your browser.',
+            'PVUV may set or read first-party cookies and local storage for analytics continuity. The hub sets no account cookies. You can clear or block these values in your browser settings at any time; the site remains readable.',
           ],
         },
         {
           title: 'Use and sharing',
           paragraphs: [
-            'We use the limited information described above to show the requested language, understand aggregate traffic, maintain security, and answer messages. We do not sell personal information. Information may be handled by Cloudflare, PVUV, and the email infrastructure used for btwidea.com strictly to provide those services. Each independent project controls the data it handles and is not covered by this policy.',
+            'We use the limited information described above to understand aggregate traffic, maintain site reliability and security, and answer email correspondence. We do not sell personal information. Data may be processed by Cloudflare, PVUV, and our email provider solely to deliver those services.',
           ],
         },
         {
-          title: 'Retention',
+          title: 'Retention and your choices',
           paragraphs: [
-            'Analytics identifiers and records are kept according to PVUV’s retention practices. Infrastructure logs are retained for security and operations for as long as reasonably needed. Email correspondence is kept as needed to reply and maintain ordinary records.',
+            'Analytics records follow PVUV’s retention rules. Infrastructure logs are kept for security and operations for as long as reasonably required. Email correspondence is retained as needed to respond and keep ordinary business records. You may contact us to request access, correction, or deletion of your email correspondence, subject to applicable law.',
           ],
         },
         {
-          title: 'Your choices and rights',
+          title: 'External links and updates',
           paragraphs: [
-            'You can clear local storage or cookies and use browser or extension controls to block analytics; the core page content remains available. You may email us to ask about, correct, or request deletion of correspondence you sent, subject to applicable law and legitimate record-keeping needs. Because the hub does not maintain accounts, there is no account profile for us to delete.',
-          ],
-        },
-        {
-          title: 'Children and external links',
-          paragraphs: [
-            'The hub is a general-audience site and is not directed to children below the age required by local law to consent to data processing. Links to projects open independent services. Review those projects’ notices before submitting personal information there.',
-          ],
-        },
-        {
-          title: 'Changes and contact',
-          paragraphs: [
-            'We may update this policy as the site or its services change. The date above shows the latest revision. For questions about this policy or the hub, contact hello@btwidea.com.',
+            'Links to subdomain products, YouTube demos, or support portals open separate services with their own terms and privacy policies. We may update this policy as the studio evolves; the revision date above reflects the latest version.',
           ],
         },
       ],
       contactTitle: 'Questions about privacy?',
-      contactText: 'Write to the site owner and we will do our best to help.',
+      contactText: 'Write to hello@btwidea.com for hub inquiries, or support@btwidea.com for Odoo addon support.',
     },
     terms: {
       eyebrow: 'TERMS / SITE POLICY',
       title: 'Terms of Service',
-      metaTitle: 'Terms of Service · btwidea',
+      metaTitle: 'Terms of Service · BTWIdea',
       metaDescription:
-        'The terms that apply to browsing btwidea.com, including the independent project boundary, acceptable use, intellectual property, and disclaimers.',
+        'Terms governing use of the btwidea.com studio hub, including subdomain boundaries, acceptable use, intellectual property, and disclaimers.',
       intro:
-        'These terms cover use of the btwidea.com index. They are intentionally short: the hub is an introduction and a set of links, while each project sets its own rules.',
+        'These terms govern browsing btwidea.com. Individual products and commercial Odoo addons carry their own terms and documentation on their respective pages.',
       updatedLabel: 'Last updated',
       updated: UPDATED_EN,
-      backHome: 'Back to btwidea',
+      backHome: 'Back to BTWIdea',
       sections: [
         {
           title: 'Acceptance',
           paragraphs: [
-            'By accessing btwidea.com, you agree to these terms. If you do not agree, please do not use the site. These terms apply only to the hub and do not replace the terms of any linked project.',
+            'By accessing btwidea.com, you agree to these terms. They apply only to this studio hub and do not replace the terms, licenses, or support agreements of any linked product or addon.',
           ],
         },
         {
-          title: 'What btwidea.com is',
+          title: 'Role of btwidea.com',
           paragraphs: [
-            'btwidea.com is a small index for lightweight experiments. It introduces projects, provides links, and offers general information. It does not provide accounts, process project submissions, sell products, or guarantee that any linked experience will remain available.',
+            'btwidea.com is an informational studio index introducing BTWIdea’s B2B focus, commercial Odoo addons, contact channels, and earlier web experiments. No purchases, licenses, or accounts are created directly on this page.',
           ],
         },
         {
-          title: 'Independent projects and external links',
+          title: 'Separate products and external links',
           paragraphs: [
-            'Projects such as PineWhisper and New Year Wish Jar are separate services on their own subdomains. They have independent functionality, data practices, and terms. A link from this hub is not a promise that a project will be uninterrupted, error-free, suitable for a particular purpose, or available in every region. When you follow a link, the destination’s rules apply.',
+            'BTWIdea for Odoo (odoo.btwidea.com), PayoutSnap (payoutsnap.com), PineWhisper (timecapsule.btwidea.com), New Year Wish Jar (wishjar.btwidea.com), and third-party destinations such as YouTube operate under their own terms, pricing, availability, and privacy notices.',
           ],
         },
         {
-          title: 'Using the site',
+          title: 'Acceptable use',
           paragraphs: [
-            'Use the site lawfully and do not attempt to disrupt it, bypass security controls, obtain unauthorized access, or interfere with other visitors. Do not misrepresent an association with btwidea.com or its projects. Automated access is permitted through standard crawlers that respect robots.txt; excessive traffic or activity that harms the service is not permitted.',
+            'Use the site lawfully and do not attempt to disrupt service, bypass security controls, scrape excessively, or misrepresent an affiliation with BTWIdea. Standard search crawlers respecting robots.txt are welcome.',
           ],
         },
         {
           title: 'Intellectual property',
           paragraphs: [
-            'The hub’s original text, visual design, brand elements, and code are protected by applicable intellectual property laws. You may view and share links to the site for ordinary personal or editorial purposes. No broader licence to copy, redistribute, or create derivative commercial works is granted. Artwork and content belonging to an individual project remain subject to that project’s terms and applicable rights.',
+            'The BTWIdea name, logo mark, text, layout, and code on this hub are protected by applicable intellectual property laws. You may view and link to the site for normal personal or editorial reference, without copying or redistributing brand assets commercially without permission.',
           ],
         },
         {
-          title: 'Availability and changes',
+          title: 'Disclaimers and liability',
           paragraphs: [
-            'The site may change, be suspended, or be discontinued at any time. Features, projects, and links may be added, updated, or removed without notice. We do not promise uninterrupted availability or that every page will always be current.',
-          ],
-        },
-        {
-          title: 'Disclaimers',
-          paragraphs: [
-            'To the fullest extent permitted by applicable law, the hub is provided “as is” and “as available,” without warranties of any kind, whether express or implied, including warranties of accuracy, fitness for a particular purpose, or non-infringement. Nothing on the hub is professional, legal, financial, or safety advice.',
-          ],
-        },
-        {
-          title: 'Limitation of liability',
-          paragraphs: [
-            'To the fullest extent permitted by applicable law, btwidea.com and the people maintaining it will not be liable for indirect, incidental, special, consequential, or punitive losses arising from use of, inability to use, or reliance on the hub or a linked project. Nothing in these terms excludes liability that cannot lawfully be excluded.',
+            'To the fullest extent permitted by applicable law, this hub is provided “as is” and “as available,” without warranties of any kind. BTWIdea will not be liable for indirect, incidental, special, consequential, or punitive losses arising from use of this hub or linked sites, except where liability cannot lawfully be excluded.',
           ],
         },
         {
           title: 'Contact',
           paragraphs: [
-            'Questions about these terms can be sent to hello@btwidea.com. These terms operate alongside the hub’s Privacy Policy, which explains the limited information the site handles.',
+            'For general inquiries or terms questions, email hello@btwidea.com. For commercial Odoo addon support, email support@btwidea.com or visit odoo.btwidea.com/support/.',
           ],
         },
       ],
       contactTitle: 'Questions about these terms?',
-      contactText: 'Write to the site owner for clarification before relying on a particular interpretation.',
+      contactText: 'Contact BTWIdea directly before relying on a specific interpretation.',
     },
   },
 
@@ -147,139 +123,67 @@ export const LEGAL = {
     privacy: {
       eyebrow: '隐私 / 站点政策',
       title: '隐私政策',
-      metaTitle: '隐私政策 · btwidea',
-      metaDescription:
-        '了解 btwidea.com 如何处理页面访问统计、托管日志，以及各独立项目之间的数据边界。',
-      intro:
-        '这份政策说明 btwidea.com 主站会处理哪些信息、哪些事情留给独立项目处理，以及你如何控制这少量信息。',
+      metaTitle: '隐私政策 · BTWIdea',
+      metaDescription: '了解 btwidea.com 如何处理访问统计、托管日志、邮件咨询与独立子域边界。',
+      intro: '本政策说明 btwidea.com 主站会处理哪些有限信息，以及哪些内容由各自子域独立管理。',
       updatedLabel: '最后更新',
       updated: UPDATED_ZH_CN,
-      backHome: '返回 btwidea',
+      backHome: '返回 BTWIdea',
       sections: [
         {
           title: '适用范围',
           paragraphs: [
-            '本政策适用于 btwidea.com 主站及其语言页面。它不适用于 PineWhisper、New Year Wish Jar 等部署在独立子域上的项目。那些项目有自己的功能、数据边界和法律说明，使用前请阅读对应的页面。',
+            '本政策仅适用于 btwidea.com 主站，不适用于 BTWIdea for Odoo（odoo.btwidea.com）、PineWhisper（timecapsule.btwidea.com）及 New Year Wish Jar（wishjar.btwidea.com）等独立子域。',
           ],
         },
         {
-          title: '主站会处理的信息',
+          title: '主站处理的信息',
           paragraphs: [
-            '主站不提供账号、密码、个人资料或用户投稿功能。仅仅因为从主站进入某个项目，我们不会收到你在该项目中创建的内容。',
-            '页面访问统计：主站通过站点 ID K7Ev7rzC 加载 PVUV 页面访问统计服务。PVUV 可能处理页面地址与标题、来源页面、浏览器和设备特征、屏幕信息、根据网络请求推断的大致位置、交互事件，以及存储在第一方 Cookie 或本地存储中的随机访问标识。我们使用这些信息了解访问情况并改进站点。',
-            '托管：Cloudflare 负责向你的浏览器提供站点内容，并处理 IP 地址、User-Agent、时间戳和安全信号等标准请求信息。其处理适用 Cloudflare 自身的政策。',
-            '邮件：如果你写信到 hello@btwidea.com，我们会收到你的邮箱地址和邮件内容，以便回复。',
+            '主站不设账号、密码或结算功能。访问统计使用 PVUV（站点 ID K7Ev7rzC），可能记录页面地址、来源、设备特征、由网络推断的大致位置以及第一方 Cookie 或本地存储中的随机标识。',
+            '托管服务 Cloudflare 会按其政策处理 IP 地址、User-Agent 与安全日志。向 hello@btwidea.com 或 support@btwidea.com 发送邮件时，我们仅将邮箱与内容用于回复与支持。',
           ],
         },
         {
-          title: 'Cookie 与本地存储',
+          title: '你的选择与联系',
           paragraphs: [
-            'PVUV 可能会为访问统计和访客连续性写入或读取第一方 Cookie 与本地存储。主站不会创建账号 Cookie。你可以通过浏览器设置清除这些数据；清除后，浏览器中的访问统计标识会被重置。',
-          ],
-        },
-        {
-          title: '使用目的与共享',
-          paragraphs: [
-            '我们只会把上述有限信息用于展示你请求的语言、了解总体访问情况、维护站点安全以及回复来信。我们不会出售个人信息。Cloudflare、PVUV 以及用于 btwidea.com 邮箱的基础设施可能仅为提供相应服务而处理这些信息。各独立项目自行控制其处理的数据，不属于本政策的范围。',
-          ],
-        },
-        {
-          title: '保留期限',
-          paragraphs: [
-            '访问统计标识和记录按 PVUV 的保留规则处理。基础设施日志会在安全与运营所需的合理期限内保留。邮件往来会在回复和保存日常记录所需的范围内保留。',
-          ],
-        },
-        {
-          title: '你的选择与权利',
-          paragraphs: [
-            '你可以清除本地存储或 Cookie，也可以使用浏览器或扩展阻止统计；页面正文仍然可以正常访问。你可以写信询问、更正或请求删除你发来的邮件内容，但须符合适用法律和正当记录保存的需要。由于主站不维护账号，我们没有可删除的账号资料。',
-          ],
-        },
-        {
-          title: '儿童与外部链接',
-          paragraphs: [
-            '主站面向一般公众，不以当地法律规定的、可独立同意数据处理的年龄以下儿童为对象。指向项目的链接会打开独立服务；在那边提交个人信息前，请阅读对应的说明。',
-          ],
-        },
-        {
-          title: '变更与联系',
-          paragraphs: [
-            '当站点或服务发生变化时，我们可能更新本政策。页面顶部的日期表示最近修订时间。对本政策或主站有疑问，请写信到 hello@btwidea.com。',
+            '你可在浏览器中清除或拦截统计标识，页面仍可正常浏览。如需咨询或删除邮件记录，请联系 hello@btwidea.com；Odoo 插件支持请联系 support@btwidea.com。',
           ],
         },
       ],
-      contactTitle: '对隐私有疑问？',
-      contactText: '写信给站点维护者，我们会尽力说明。',
+      contactTitle: '隐私问题联系',
+      contactText: '主站问题请发至 hello@btwidea.com；Odoo 插件支持请发至 support@btwidea.com。',
     },
     terms: {
       eyebrow: '条款 / 站点政策',
       title: '服务条款',
-      metaTitle: '服务条款 · btwidea',
-      metaDescription:
-        '适用于浏览 btwidea.com 的条款，包括独立项目边界、使用规则、知识产权与免责声明。',
-      intro:
-        '这些条款适用于 btwidea.com 主站。主站是一个介绍与链接页面，因此条款保持简短；各个独立项目另有自己的规则。',
+      metaTitle: '服务条款 · BTWIdea',
+      metaDescription: '适用于浏览 btwidea.com 主站的条款说明。',
+      intro: '以下条款仅适用于 btwidea.com 主站；各商业产品与实验项目适用其自身规则。',
       updatedLabel: '最后更新',
       updated: UPDATED_ZH_CN,
-      backHome: '返回 btwidea',
+      backHome: '返回 BTWIdea',
       sections: [
         {
-          title: '接受条款',
+          title: '接受与范围',
           paragraphs: [
-            '访问 btwidea.com 即表示你同意这些条款。如果你不同意，请不要使用本站。这些条款只适用于主站，不替代任何被链接项目的条款。',
+            '访问 btwidea.com 即表示同意本条款。主站仅作为工作室介绍、产品索引与联系入口，不直接创建账号或完成交易。',
           ],
         },
         {
-          title: '关于 btwidea.com',
+          title: '外部链接与知识产权',
           paragraphs: [
-            'btwidea.com 是一个轻量创意实验的索引。它介绍项目、提供链接和一般信息，不提供账号，不处理用户投稿，不销售商品，也不保证任何被链接的体验会一直可用。',
+            'odoo.btwidea.com、timecapsule.btwidea.com、wishjar.btwidea.com 与 YouTube 演示页面均适用各自条款。BTWIdea 名称、标识、文案与代码受知识产权法保护。',
           ],
         },
         {
-          title: '独立项目与外部链接',
+          title: '免责与联系',
           paragraphs: [
-            'PineWhisper、New Year Wish Jar 等项目位于各自独立的子域，拥有独立的功能、数据处理方式和条款。主站出现链接，并不意味着项目不会中断、不会出错、适合特定用途或在所有地区可用。你点击链接后，目的地页面的规则开始适用。',
-          ],
-        },
-        {
-          title: '使用规则',
-          paragraphs: [
-            '请合法使用本站。不要试图破坏站点、绕过安全措施、获取未经授权的访问，或干扰其他访客。不要虚构与 btwidea.com 或其项目之间的关联。遵守 robots.txt 的标准爬虫可以访问本站；过量请求或损害服务的活动不被允许。',
-          ],
-        },
-        {
-          title: '知识产权',
-          paragraphs: [
-            '主站的原创文字、视觉设计、品牌元素和代码受适用的知识产权法律保护。你可以出于正常的个人或编辑目的查看并分享本站链接，但我们不授予更广泛的复制、再分发或商业衍生权利。各项目中的插画和内容仍归对应项目及其权利人所有。',
-          ],
-        },
-        {
-          title: '可用性与变更',
-          paragraphs: [
-            '本站可能随时变更、暂停或停止运营。项目、页面和链接可能在不另行通知的情况下增加、更新或移除。我们不承诺站点永不中断，也不承诺每个页面始终是最新版本。',
-          ],
-        },
-        {
-          title: '免责声明',
-          paragraphs: [
-            '在适用法律允许的最大范围内，本站按“现状”和“可用”状态提供，不作任何明示或暗示的保证，包括对准确性、特定用途适用性或不侵权的保证。本站内容不构成专业、法律、财务或安全建议。',
-          ],
-        },
-        {
-          title: '责任限制',
-          paragraphs: [
-            '在适用法律允许的最大范围内，btwidea.com 及其维护者不对因使用、无法使用或依赖本站或被链接项目而产生的间接、附带、特殊、后果性或惩罚性损失承担责任。本条款不排除依法不能排除的责任。',
-          ],
-        },
-        {
-          title: '联系我们',
-          paragraphs: [
-            '对这些条款有疑问，可写信到 hello@btwidea.com。本条款与主站的《隐私政策》共同适用；后者说明了主站处理的有限信息。',
+            '在法律允许范围内，本站按“现状”提供，不作明示或暗示保证。商务咨询请联系 hello@btwidea.com，Odoo 插件支持请联系 support@btwidea.com。',
           ],
         },
       ],
-      contactTitle: '对这些条款有疑问？',
-      contactText: '在依赖某种具体解释前，欢迎先写信确认。',
+      contactTitle: '条款咨询',
+      contactText: '欢迎发信至 hello@btwidea.com 确认相关细节。',
     },
   },
 
@@ -287,139 +191,67 @@ export const LEGAL = {
     privacy: {
       eyebrow: '隱私 / 站點政策',
       title: '隱私政策',
-      metaTitle: '隱私政策 · btwidea',
-      metaDescription:
-        '了解 btwidea.com 如何處理頁面造訪統計、託管日誌，以及各獨立專案之間的資料邊界。',
-      intro:
-        '這份政策說明 btwidea.com 主站會處理哪些資訊、哪些事情留給獨立專案處理，以及你如何控制這少量資訊。',
+      metaTitle: '隱私政策 · BTWIdea',
+      metaDescription: '了解 btwidea.com 如何處理造訪統計、託管日誌、電子郵件諮詢與獨立子網域邊界。',
+      intro: '本政策說明 btwidea.com 主站會處理哪些有限資訊，以及哪些內容由各自子網域獨立管理。',
       updatedLabel: '最後更新',
       updated: UPDATED_ZH_TW,
-      backHome: '返回 btwidea',
+      backHome: '返回 BTWIdea',
       sections: [
         {
           title: '適用範圍',
           paragraphs: [
-            '本政策適用於 btwidea.com 主站及其語言頁面。它不適用於 PineWhisper、New Year Wish Jar 等部署在獨立子網域的專案。那些專案有自己的功能、資料邊界和法律說明，使用前請閱讀對應的頁面。',
+            '本政策僅適用於 btwidea.com 主站，不適用於 BTWIdea for Odoo（odoo.btwidea.com）、PineWhisper（timecapsule.btwidea.com）及 New Year Wish Jar（wishjar.btwidea.com）等獨立子網域。',
           ],
         },
         {
-          title: '主站會處理的資訊',
+          title: '主站處理的資訊',
           paragraphs: [
-            '主站不提供帳號、密碼、個人資料或使用者投稿功能。僅僅因為從主站進入某個專案，我們不會收到你在該專案中建立的內容。',
-            '頁面造訪統計：主站透過站點 ID K7Ev7rzC 載入 PVUV 頁面造訪統計服務。PVUV 可能處理頁面網址與標題、來源頁面、瀏覽器與裝置特徵、螢幕資訊、依網路請求推斷的大致位置、互動事件，以及儲存在第一方 Cookie 或本機儲存中的隨機造訪識別碼。我們使用這些資訊了解造訪情況並改善站點。',
-            '託管：Cloudflare 負責向你的瀏覽器提供站點內容，並處理 IP 位址、User-Agent、時間戳記和安全訊號等標準請求資訊。其處理適用 Cloudflare 自身的政策。',
-            '電子郵件：如果你寫信到 hello@btwidea.com，我們會收到你的電子郵件地址和信件內容，以便回覆。',
+            '主站不設帳號、密碼或結帳功能。造訪統計使用 PVUV（站點 ID K7Ev7rzC），可能記錄頁面網址、來源、裝置特徵、由網路推斷的大致位置以及第一方 Cookie 或本機儲存中的隨機識別碼。',
+            '託管服務 Cloudflare 會依其政策處理 IP 位址、User-Agent 與安全日誌。寄信至 hello@btwidea.com 或 support@btwidea.com 時，我們僅將信箱與內容用於回覆與支援。',
           ],
         },
         {
-          title: 'Cookie 與本機儲存',
+          title: '你的選擇與聯絡',
           paragraphs: [
-            'PVUV 可能會為造訪統計和訪客連續性寫入或讀取第一方 Cookie 與本機儲存。主站不會建立帳號 Cookie。你可以透過瀏覽器設定清除這些資料；清除後，瀏覽器中的造訪統計識別碼會被重設。',
-          ],
-        },
-        {
-          title: '使用目的與分享',
-          paragraphs: [
-            '我們只會把上述有限資訊用於展示你請求的語言、了解整體造訪情況、維護站點安全以及回覆來信。我們不會出售個人資訊。Cloudflare、PVUV 以及用於 btwidea.com 電子郵件的基礎設施可能僅為提供相應服務而處理這些資訊。各獨立專案自行控制其處理的資料，不屬於本政策的範圍。',
-          ],
-        },
-        {
-          title: '保留期限',
-          paragraphs: [
-            '造訪統計識別碼和紀錄依 PVUV 的保留規則處理。基礎設施日誌會在安全與營運所需的合理期限內保留。電子郵件往來會在回覆和保存日常紀錄所需的範圍內保留。',
-          ],
-        },
-        {
-          title: '你的選擇與權利',
-          paragraphs: [
-            '你可以清除本機儲存或 Cookie，也可以使用瀏覽器或擴充功能阻止統計；頁面內容仍然可以正常瀏覽。你可以寫信詢問、更正或請求刪除你寄來的信件內容，但須符合適用法律和正當紀錄保存的需要。由於主站不維護帳號，我們沒有可刪除的帳號資料。',
-          ],
-        },
-        {
-          title: '兒童與外部連結',
-          paragraphs: [
-            '主站面向一般大眾，不以當地法律規定的、可獨立同意資料處理的年齡以下兒童為對象。指向專案的連結會開啟獨立服務；在該處提交個人資訊前，請閱讀對應的說明。',
-          ],
-        },
-        {
-          title: '變更與聯絡',
-          paragraphs: [
-            '當站點或服務發生變化時，我們可能更新本政策。頁面上方的日期表示最近修訂時間。對本政策或主站有疑問，請寫信到 hello@btwidea.com。',
+            '你可在瀏覽器中清除或阻擋統計識別碼，頁面仍可正常瀏覽。如需諮詢或刪除信件紀錄，請聯絡 hello@btwidea.com；Odoo 外掛支援請聯絡 support@btwidea.com。',
           ],
         },
       ],
-      contactTitle: '對隱私有疑問？',
-      contactText: '寫信給站點維護者，我們會盡力說明。',
+      contactTitle: '隱私問題聯絡',
+      contactText: '主站問題請寄至 hello@btwidea.com；Odoo 外掛支援請寄至 support@btwidea.com。',
     },
     terms: {
       eyebrow: '條款 / 站點政策',
       title: '服務條款',
-      metaTitle: '服務條款 · btwidea',
-      metaDescription:
-        '適用於瀏覽 btwidea.com 的條款，包括獨立專案邊界、使用規則、智慧財產權與免責聲明。',
-      intro:
-        '這些條款適用於 btwidea.com 主站。主站是一個介紹與連結頁面，因此條款保持精簡；各個獨立專案另有自己的規則。',
+      metaTitle: '服務條款 · BTWIdea',
+      metaDescription: '適用於瀏覽 btwidea.com 主站的條款說明。',
+      intro: '以下條款僅適用於 btwidea.com 主站；各商業產品與實驗專案適用其自身規則。',
       updatedLabel: '最後更新',
       updated: UPDATED_ZH_TW,
-      backHome: '返回 btwidea',
+      backHome: '返回 BTWIdea',
       sections: [
         {
-          title: '接受條款',
+          title: '接受與範圍',
           paragraphs: [
-            '瀏覽 btwidea.com 即表示你同意這些條款。如果你不同意，請不要使用本站。這些條款只適用於主站，不取代任何被連結專案的條款。',
+            '瀏覽 btwidea.com 即表示同意本條款。主站僅作為工作室介紹、產品索引與聯絡入口，不直接建立帳號或完成交易。',
           ],
         },
         {
-          title: '關於 btwidea.com',
+          title: '外部連結與智慧財產權',
           paragraphs: [
-            'btwidea.com 是一個輕量創意實驗的索引。它介紹專案、提供連結和一般資訊，不提供帳號，不處理使用者投稿，不販售商品，也不保證任何被連結的體驗會一直可用。',
+            'odoo.btwidea.com、timecapsule.btwidea.com、wishjar.btwidea.com 與 YouTube 示範頁面皆適用各自條款。BTWIdea 名稱、標誌、文案與程式碼受智慧財產權法保護。',
           ],
         },
         {
-          title: '獨立專案與外部連結',
+          title: '免責與聯絡',
           paragraphs: [
-            'PineWhisper、New Year Wish Jar 等專案位於各自獨立的子網域，擁有獨立的功能、資料處理方式和條款。主站出現連結，並不表示專案不會中斷、不會出錯、適合特定用途或在所有地區可用。你點擊連結後，目的地頁面的規則開始適用。',
-          ],
-        },
-        {
-          title: '使用規則',
-          paragraphs: [
-            '請合法使用本站。不要試圖破壞站點、繞過安全措施、取得未經授權的存取，或干擾其他訪客。不要虛構與 btwidea.com 或其專案之間的關聯。遵守 robots.txt 的標準爬蟲可以瀏覽本站；過量請求或損害服務的活動不被允許。',
-          ],
-        },
-        {
-          title: '智慧財產權',
-          paragraphs: [
-            '主站的原創文字、視覺設計、品牌元素和程式碼受適用的智慧財產權法律保護。你可以出於正常的個人或編輯目的瀏覽並分享本站連結，但我們不授予更廣泛的複製、再散布或商業衍生權利。各專案中的插畫和內容仍歸對應專案及其權利人所有。',
-          ],
-        },
-        {
-          title: '可用性與變更',
-          paragraphs: [
-            '本站可能隨時變更、暫停或停止營運。專案、頁面和連結可能在不另行通知的情況下增加、更新或移除。我們不承諾站點永不中斷，也不承諾每個頁面始終是最新版本。',
-          ],
-        },
-        {
-          title: '免責聲明',
-          paragraphs: [
-            '在適用法律允許的最大範圍內，本站依「現狀」和「可用」狀態提供，不作任何明示或暗示的保證，包括對正確性、特定用途適用性或不侵權的保證。本站內容不構成專業、法律、財務或安全建議。',
-          ],
-        },
-        {
-          title: '責任限制',
-          paragraphs: [
-            '在適用法律允許的最大範圍內，btwidea.com 及其維護者不對因使用、無法使用或依賴本站或被連結專案而產生的間接、附帶、特殊、後果性或懲罰性損失承擔責任。本條款不排除依法不能排除的責任。',
-          ],
-        },
-        {
-          title: '聯絡我們',
-          paragraphs: [
-            '對這些條款有疑問，可寫信到 hello@btwidea.com。本條款與主站的《隱私政策》共同適用；後者說明了主站處理的有限資訊。',
+            '在法律允許範圍內，本站依「現狀」提供，不作明示或暗示保證。商務諮詢請聯絡 hello@btwidea.com，Odoo 外掛支援請聯絡 support@btwidea.com。',
           ],
         },
       ],
-      contactTitle: '對這些條款有疑問？',
-      contactText: '在依賴某種具體解釋前，歡迎先寫信確認。',
+      contactTitle: '條款諮詢',
+      contactText: '歡迎寄信至 hello@btwidea.com 確認相關細節。',
     },
   },
 };

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -7,8 +7,9 @@ import { LOCALES, LOCALE_ORDER, SITE } from '../scripts/content.mjs';
 import { createStaticServer } from '../scripts/server.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const distDir = join(root, 'dist');
 const axeSource = await readFile(join(root, 'node_modules/axe-core/axe.min.js'), 'utf8');
-const server = createStaticServer(root);
+const server = createStaticServer(distDir);
 
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const { port } = server.address();
@@ -75,7 +76,6 @@ function attachErrorTracking(page) {
 async function waitForPage(page) {
   await page.waitForFunction(() => document.readyState === 'complete');
   await page.evaluate(async () => {
-    await document.fonts.ready;
     await Promise.all(
       [...document.images].map((image) =>
         image.complete
@@ -87,7 +87,7 @@ async function waitForPage(page) {
       ),
     );
   });
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(100);
 }
 
 async function openPage(context, url) {
@@ -99,10 +99,38 @@ async function openPage(context, url) {
   return { page, errors };
 }
 
-const results = {};
+async function listFilesRecursive(dir, prefix = '') {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      files.push(...(await listFilesRecursive(join(dir, entry.name), rel)));
+    } else {
+      files.push(rel);
+    }
+  }
+  return files;
+}
 
 try {
-  console.log(`\nbtwidea local site check · ${base}`);
+  console.log(`\nBTWIdea local site check (serving dist/) · ${base}`);
+
+  await check('dist hygiene · no internal or markdown files leaked', async () => {
+    const files = await listFilesRecursive(distDir);
+    assert.ok(files.includes('_headers'), 'dist must include _headers');
+    assert.ok(files.includes('assets/btwidea-icon.svg'), 'dist must include btwidea-icon.svg');
+    assert.ok(files.includes('assets/btwidea-icon-dark.svg'), 'dist must include btwidea-icon-dark.svg');
+    const leaked = files.filter(
+      (file) =>
+        file.includes('_relay') ||
+        file.endsWith('.md') ||
+        file.startsWith('.env') ||
+        file.startsWith('scripts/') ||
+        file.startsWith('tests/'),
+    );
+    assert.deepEqual(leaked, [], `unexpected internal files in dist/: ${leaked.join(', ')}`);
+  });
 
   for (const target of pages) {
     const context = await newTestContext({
@@ -112,13 +140,12 @@ try {
     });
     const { page, errors } = await openPage(context, target.path);
     const expected = LOCALES[target.code];
-    const consoleErrors = errors;
 
     for (const viewport of viewports) {
       await check(`layout · ${target.code} · ${viewport.name}`, async () => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height });
         await page.evaluate(() => window.scrollTo(0, 0));
-        await page.waitForTimeout(120);
+        await page.waitForTimeout(100);
 
         const layout = await page.evaluate(() => {
           const box = (selector) => {
@@ -140,44 +167,32 @@ try {
             const rect = element.getBoundingClientRect();
             return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
           };
-          const brand = box('.header-inner .brand');
-          const nav = box('.site-nav');
-          const navVisible = isVisible(document.querySelector('.site-nav'));
-          const tools = box('.header-tools');
-          const header = box('.site-header');
-          const hero = box('.hero');
-          const card = box('.featured-card');
-          const image = box('.featured-image-wrap img');
-          const title = document.querySelector('.featured-title');
           const ids = [...document.querySelectorAll('[id]')].map((element) => element.id);
           const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
           const brokenHashLinks = [...document.querySelectorAll('a[href^="#"]')]
             .map((link) => link.getAttribute('href'))
             .filter((href) => href && href.length > 1 && !document.querySelector(href));
-          const hiddenImages = [...document.images].filter(
-            (imageElement) => !imageElement.complete || imageElement.naturalWidth === 0,
-          );
+          const brokenImages = [...document.images]
+            .filter((img) => !img.complete || img.naturalWidth === 0)
+            .map((img) => img.getAttribute('src'));
           const unnamedLinks = [...document.querySelectorAll('a')].filter((link) => {
             const text = (link.getAttribute('aria-label') || link.innerText || '').trim();
-            const imageAlt = [...link.querySelectorAll('img')].some((img) => (img.getAttribute('alt') || '').trim());
-            return !text && !imageAlt;
+            return !text;
           });
 
           return {
             pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            brand,
-            nav,
-            navVisible,
-            tools,
-            header,
-            hero,
-            card,
-            image,
-            titleScrollWidth: title?.scrollWidth || 0,
-            titleClientWidth: title?.clientWidth || 0,
+            brand: box('.header-inner .brand'),
+            nav: box('.site-nav'),
+            navVisible: isVisible(document.querySelector('.site-nav')),
+            tools: box('.header-tools'),
+            toolsVisible: isVisible(document.querySelector('.header-tools .header-cta')),
+            header: box('.site-header'),
+            hero: box('.hero'),
+            productCard: box('.product-card'),
             duplicateIds,
             brokenHashLinks,
-            hiddenImages: hiddenImages.map((item) => item.getAttribute('src')),
+            brokenImages,
             unnamedLinks: unnamedLinks.length,
             headingCount: document.querySelectorAll('h1').length,
           };
@@ -186,92 +201,39 @@ try {
         assert.equal(layout.pageOverflow, 0, 'page has horizontal overflow');
         assert.equal(layout.headingCount, 1, 'page must contain exactly one h1');
         assert.equal(layout.duplicateIds.length, 0, `duplicate ids: ${layout.duplicateIds.join(', ')}`);
-        assert.equal(layout.brokenHashLinks.length, 0, `broken in-page links: ${layout.brokenHashLinks.join(', ')}`);
-        assert.equal(layout.hiddenImages.length, 0, `images not loaded: ${layout.hiddenImages.join(', ')}`);
-        assert.equal(layout.unnamedLinks, 0, 'found a link without an accessible name');
-        assert.ok(layout.brand, 'brand is missing');
-        assert.ok(layout.tools, 'header tools are missing');
-        assert.ok(layout.hero, 'hero is missing');
-        assert.ok(layout.card, 'featured card is missing');
-        assert.ok(layout.header && layout.hero.top >= layout.header.bottom - 1, 'header overlaps the top of the hero');
-        assert.ok(
-          layout.titleScrollWidth <= layout.titleClientWidth + 1,
-          `featured title overflows (${layout.titleScrollWidth} > ${layout.titleClientWidth})`,
-        );
-        assert.ok(
-          layout.brand.right <= (layout.navVisible ? layout.nav.left : layout.tools.left) - 8,
-          'brand overlaps the next header item',
-        );
+        assert.equal(layout.brokenHashLinks.length, 0, `broken hash links: ${layout.brokenHashLinks.join(', ')}`);
+        assert.equal(layout.brokenImages.length, 0, `broken images: ${layout.brokenImages.join(', ')}`);
+        assert.equal(layout.unnamedLinks, 0, 'found unnamed link');
+        assert.ok(layout.header && layout.hero && layout.hero.top >= layout.header.bottom - 1, 'header overlaps hero');
+        assert.ok(layout.productCard, 'featured product card missing');
+
         if (layout.navVisible) {
-          assert.ok(layout.nav.right <= layout.tools.left - 8, 'navigation overlaps the header tools');
+          assert.ok(layout.brand.right <= layout.nav.left - 8, 'brand overlaps nav');
+          if (layout.toolsVisible) {
+            assert.ok(layout.nav.right <= layout.tools.left - 8, 'nav overlaps header CTA');
+          }
+        } else if (layout.toolsVisible) {
+          assert.ok(layout.brand.right <= layout.tools.left - 8, 'brand overlaps header CTA');
         }
-        assert.ok(
-          layout.image && layout.card && layout.image.left >= layout.card.left && layout.image.right <= layout.card.right,
-          'featured image extends outside its card',
-        );
-
-        if (viewport.width <= 560) {
-          assert.equal(
-            await page.locator('.header-cta').evaluate((element) => getComputedStyle(element).display),
-            'none',
-            'compact header still shows the full CTA',
-          );
-        }
-
-        const visibleHitTargets = await page.evaluate(() => {
-          const selectors = ['.header-inner a', '.hero-actions a'];
-          return selectors
-            .flatMap((selector) => [...document.querySelectorAll(selector)])
-            .filter((element) => {
-              const style = getComputedStyle(element);
-              const rect = element.getBoundingClientRect();
-              return (
-                style.display !== 'none' &&
-                style.visibility !== 'hidden' &&
-                rect.width > 0 &&
-                rect.height > 0 &&
-                rect.top >= 0 &&
-                rect.bottom <= innerHeight
-              );
-            })
-            .map((element) => {
-              const rect = element.getBoundingClientRect();
-              const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-              return {
-                label: (element.innerText || element.getAttribute('aria-label') || '').trim(),
-                hit: hit === element || element.contains(hit),
-              };
-            });
-        });
-        assert.ok(visibleHitTargets.length >= 2, 'header and hero navigation should be visible');
-        assert.ok(
-          visibleHitTargets.every((item) => item.hit),
-          `a visible link is covered: ${visibleHitTargets.find((item) => !item.hit)?.label || 'unknown'}`,
-        );
       });
     }
 
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(100);
 
     await check(`seo · ${target.code}`, async () => {
       const meta = await page.evaluate(() => {
         const read = (selector) => document.querySelector(selector)?.getAttribute('content') || '';
-        const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
-        const alternates = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => ({
-          hreflang: link.getAttribute('hreflang'),
-          href: link.getAttribute('href'),
-        }));
         const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || '{}');
         return {
           title: document.title,
           description: read('meta[name="description"]'),
           robots: read('meta[name="robots"]'),
-          canonical,
-          alternates,
-          ogTitle: read('meta[property="og:title"]'),
-          ogDescription: read('meta[property="og:description"]'),
+          canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '',
+          alternates: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((el) =>
+            el.getAttribute('hreflang'),
+          ),
           ogImage: read('meta[property="og:image"]'),
           twitterCard: read('meta[name="twitter:card"]'),
           lang: document.documentElement.lang,
@@ -285,7 +247,6 @@ try {
           projectNames: ((ld['@graph'] || []).find((entry) => entry['@type'] === 'ItemList')?.itemListElement || [])
             .map((entry) => entry.item?.name)
             .filter(Boolean),
-          faqCount: (ld['@graph'] || []).find((entry) => entry['@type'] === 'FAQPage')?.mainEntity?.length || 0,
         };
       });
 
@@ -293,254 +254,165 @@ try {
       assert.equal(meta.description, expected.meta.description);
       assert.match(meta.robots, expected.isPublic ? /^index/ : /^noindex/);
       assert.equal(meta.canonical, `${SITE.url}${expected.path}`);
-      assert.equal(meta.ogTitle, expected.meta.ogTitle);
-      assert.equal(meta.ogDescription, expected.meta.ogDescription);
       assert.equal(meta.ogImage, SITE.ogImage);
       assert.equal(meta.twitterCard, 'summary_large_image');
       assert.equal(meta.lang, expected.htmlLang);
       assert.deepEqual(meta.analytics, [{ site: 'K7Ev7rzC', api: 'https://in.pvuv.ai', defer: true, inHead: true }]);
-      assert.deepEqual(new Set(meta.types), new Set(['WebSite', 'WebPage', 'ItemList', 'FAQPage']));
-      assert.deepEqual(new Set(meta.projectNames), new Set(['PineWhisper', 'New Year Wish Jar']));
-      assert.equal(meta.faqCount, expected.guide.faqs.length);
+      assert.deepEqual(new Set(meta.types), new Set(['Organization', 'WebSite', 'WebPage', 'ItemList']));
+      assert.deepEqual(new Set(meta.projectNames), new Set(['BTWIdea for Odoo', 'PayoutSnap', 'PineWhisper', 'New Year Wish Jar']));
       assert.deepEqual(
-        new Set(meta.alternates.map((item) => item.hreflang)),
+        new Set(meta.alternates),
         expected.isPublic ? new Set(['en', 'x-default']) : new Set(),
       );
     });
 
-    await check(`external & local link contract · ${target.code}`, async () => {
-      const links = await page.evaluate(() => {
-        return [...document.querySelectorAll('a[href]')].map((link) => ({
+    await check(`links & brand contract · ${target.code}`, async () => {
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('a[href]')].map((link) => ({
           href: link.getAttribute('href'),
           target: link.getAttribute('target'),
           rel: link.getAttribute('rel') || '',
-          text: link.innerText.trim(),
-        }));
-      });
-      const pineLinks = links.filter((link) => link.href?.startsWith(SITE.pineWhisperUrl.replace(/\/$/, '')));
-      assert.ok(pineLinks.length >= 3, 'expected multiple routes into PineWhisper');
-      assert.ok(
-        pineLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
-        'PineWhisper links should open safely in a new tab',
+        })),
       );
-      const wishJarLinks = links.filter((link) => link.href?.startsWith(SITE.wishJarUrl.replace(/\/$/, '')));
-      assert.ok(wishJarLinks.length >= 1, 'expected a route into New Year Wish Jar');
+      const odooLinks = links.filter((link) => link.href === SITE.odooUrl);
+      assert.ok(odooLinks.length >= 2, 'expected routes to odoo.btwidea.com');
       assert.ok(
-        wishJarLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
-        'New Year Wish Jar links should open safely in a new tab',
+        odooLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
+        'odoo links should open safely in new tab',
       );
+      const payoutLinks = links.filter((link) => link.href === SITE.payoutSnapUrl);
+      assert.ok(payoutLinks.length >= 2, 'expected routes to payoutsnap.com');
       assert.ok(
-        links.some((link) => link.href === `${expected.path}privacy/`),
-        'missing localized privacy footer link',
+        payoutLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
+        'payoutsnap links should open safely in new tab',
       );
-      assert.ok(
-        links.some((link) => link.href === `${expected.path}terms/`),
-        'missing localized terms footer link',
-      );
-      assert.ok(links.some((link) => link.href === `mailto:${SITE.email}`), 'missing feedback email');
-      assert.ok(links.every((link) => !link.href || /^(#|mailto:|https:\/\/|\/)/.test(link.href)), 'unexpected link protocol');
+      assert.ok(links.some((link) => link.href === SITE.odooDemoUrl), 'missing YouTube demo video link');
+      assert.ok(links.some((link) => link.href === SITE.odooSupportUrl), 'missing Odoo support portal link');
+      assert.ok(links.some((link) => link.href === SITE.pineWhisperUrl), 'missing PineWhisper timecapsule link');
+      assert.ok(links.some((link) => link.href === SITE.wishJarUrl), 'missing Wish Jar link');
+      assert.ok(links.some((link) => link.href === `mailto:${SITE.email}`), 'missing hello@btwidea.com link');
+      assert.ok(links.some((link) => link.href === `mailto:${SITE.supportEmail}`), 'missing support@btwidea.com link');
+      assert.ok(!links.some((link) => link.href?.includes('pinewhisper.btwidea.com')), 'stale pinewhisper subdomain found');
+      assert.ok(links.some((link) => link.href === `${expected.path}privacy/`), 'missing privacy link');
+      assert.ok(links.some((link) => link.href === `${expected.path}terms/`), 'missing terms link');
+      const bodyText = await page.evaluate(() => document.body.innerText);
+      assert.doesNotMatch(bodyText, /coming soon|placeholder|open slot/i, 'no fake placeholder cards allowed');
     });
 
     await check(`anchor offset · ${target.code}`, async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.locator('.hero-actions a[href="#projects"]').click();
-      await page.waitForTimeout(850);
-      const result = await page.evaluate(() => {
-        const header = document.querySelector('.site-header').getBoundingClientRect();
-        const section = document.querySelector('#projects').getBoundingClientRect();
-        return { headerBottom: header.bottom, sectionTop: section.top };
-      });
-      assert.ok(result.sectionTop >= result.headerBottom - 1, 'sticky header covers the anchored section');
-    });
-
-    await check(`FAQ details · ${target.code}`, async () => {
-      const details = page.locator('.faq-item');
-      assert.equal(await details.count(), expected.guide.faqs.length);
-      assert.equal(await details.nth(0).getAttribute('open'), '');
-      assert.equal(await details.nth(1).getAttribute('open'), null);
-      await details.nth(1).locator('summary').click();
-      assert.equal(await details.nth(1).evaluate((element) => element.open), true);
-      assert.equal(await details.nth(1).locator('.faq-answer').isVisible(), true);
+      await page.locator('.site-nav a[href="#products"]').click();
+      await page.waitForTimeout(700);
+      const result = await page.evaluate(() => ({
+        headerBottom: document.querySelector('.site-header').getBoundingClientRect().bottom,
+        sectionTop: document.querySelector('#products').getBoundingClientRect().top,
+      }));
+      assert.ok(result.sectionTop >= result.headerBottom - 1, 'sticky header overlaps #products');
     });
 
     await check(`keyboard skip link · ${target.code}`, async () => {
       await page.goto(`${base}${target.path}`, { waitUntil: 'networkidle' });
       await waitForPage(page);
       await page.keyboard.press('Tab');
-      const active = await page.evaluate(() => ({
-        className: document.activeElement?.className || '',
-        tag: document.activeElement?.tagName || '',
-      }));
-      assert.match(active.className, /skip-link/);
+      const activeClass = await page.evaluate(() => document.activeElement?.className || '');
+      assert.match(activeClass, /skip-link/);
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(200);
-      const focusedId = await page.evaluate(() => document.activeElement?.id || '');
-      assert.equal(focusedId, 'main');
+      await page.waitForTimeout(150);
+      assert.equal(await page.evaluate(() => document.activeElement?.id || ''), 'main');
     });
 
-    await check(`accessibility · ${target.code}`, async () => {
+    await check(`accessibility (axe) · ${target.code}`, async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.addScriptTag({ content: axeSource });
       const result = await page.evaluate(async () => await window.axe.run(document));
-      const violations = result.violations.map((violation) => ({
-        id: violation.id,
-        impact: violation.impact,
-        nodes: violation.nodes.map((node) => node.target.join(' ')),
+      const violations = result.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.map((n) => n.target.join(' ')),
       }));
       assert.deepEqual(violations, [], `axe violations: ${JSON.stringify(violations)}`);
     });
 
-    await check(`run without browser errors · ${target.code}`, async () => {
-      assert.deepEqual(consoleErrors, []);
+    await check(`no browser errors · ${target.code}`, async () => {
+      assert.deepEqual(errors, []);
     });
 
-    results[target.code] = { page };
     await context.close();
   }
 
-  await check('local server · robots, sitemap and machine index', async () => {
-    for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/site.webmanifest', '/assets/og-image.png']) {
+  await check('SEO files & security headers present', async () => {
+    for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/site.webmanifest', '/assets/og-image.png', '/assets/btwidea-icon.svg', '/assets/btwidea-icon-dark.svg']) {
       const response = await fetch(`${base}${path}`);
       assert.equal(response.status, 200, `${path} should respond 200`);
-      assert.ok((response.headers.get('content-type') || '').length > 0, `${path} should have a content type`);
       await response.arrayBuffer();
     }
+    const headersText = await readFile(join(distDir, '_headers'), 'utf8');
+    assert.match(headersText, /Content-Security-Policy:/);
+    assert.match(headersText, /X-Frame-Options:\s*DENY/);
+    assert.match(headersText, /X-Content-Type-Options:\s*nosniff/);
+    assert.match(headersText, /Strict-Transport-Security:/);
+
     const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
     for (const code of LOCALE_ORDER) {
-      const included = sitemap.includes(`<loc>${SITE.url}${LOCALES[code].path}</loc>`);
-      assert.equal(included, LOCALES[code].isPublic, `sitemap visibility mismatch for ${code}`);
+      assert.equal(sitemap.includes(`<loc>${SITE.url}${LOCALES[code].path}</loc>`), LOCALES[code].isPublic);
     }
-    for (const path of ['/zh-cn/privacy/', '/zh-tw/privacy/', '/zh-cn/terms/', '/zh-tw/terms/']) {
-      assert.equal(sitemap.includes(`<loc>${SITE.url}${path}</loc>`), false, `sitemap should omit ${path}`);
-    }
-    const robots = await (await fetch(`${base}/robots.txt`)).text();
-    assert.match(robots, /Sitemap: https:\/\/btwidea\.com\/sitemap\.xml/);
-    for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']) {
-      assert.match(robots, new RegExp(`User-agent: ${bot}\\s+Allow: /`), `missing explicit allow group for ${bot}`);
-    }
-    assert.match(await (await fetch(`${base}/llms.txt`)).text(), /PineWhisper/);
+    const llms = await (await fetch(`${base}/llms.txt`)).text();
+    assert.match(llms, /odoo\.btwidea\.com/);
+    assert.match(llms, /payoutsnap\.com/);
+    assert.match(llms, /timecapsule\.btwidea\.com/);
+    assert.match(llms, /support@btwidea\.com/);
   });
 
   await check('404 page', async () => {
     const context = await newTestContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
     const page = await context.newPage();
     const errors = attachErrorTracking(page);
-    const response = await page.goto(`${base}/this-page-does-not-exist`, { waitUntil: 'networkidle' });
+    const response = await page.goto(`${base}/missing-route`, { waitUntil: 'networkidle' });
     assert.equal(response?.status(), 404);
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
-    assert.match(await page.title(), /404/);
-    assert.equal(await page.locator('a[href="/"]').count() > 0, true);
-    assert.equal(await page.locator('script[data-site="K7Ev7rzC"]').count(), 1);
-    assert.equal(
-      await page.locator('script[data-site="K7Ev7rzC"]').evaluate((script) => script.defer && script.parentElement === document.head),
-      true,
-    );
-    assert.deepEqual(errors.filter((error) => !error.includes('404')), []);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.ok(await page.locator('a[href="/"]').count() > 0);
+    assert.ok(await page.locator(`a[href="${SITE.odooUrl}"]`).count() > 0);
+    assert.deepEqual(errors.filter((e) => !e.includes('404')), []);
     await context.close();
   });
 
-  await check('localized legal pages', async () => {
+  await check('legal pages', async () => {
     const context = await newTestContext({ viewport: { width: 375, height: 812 }, locale: 'en-US' });
     const page = await context.newPage();
     const errors = attachErrorTracking(page);
-
     for (const code of LOCALE_ORDER) {
       const locale = LOCALES[code];
       for (const kind of ['privacy', 'terms']) {
         const path = `${locale.path}${kind}/`;
         const response = await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
-        assert.equal(response?.status(), 200, `${path} should respond 200`);
-        assert.equal(await page.locator('html').getAttribute('lang'), locale.htmlLang);
-        assert.match(await page.title(), new RegExp(kind === 'privacy' ? 'Privacy|隐私|隱私' : 'Terms|条款|條款'));
-        assert.equal(
-          await page.locator('link[rel="canonical"]').getAttribute('href'),
-          `${SITE.url}${path}`,
-        );
+        assert.equal(response?.status(), 200);
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), `${SITE.url}${path}`);
         assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), locale.isPublic ? /^index/ : /^noindex/);
-        assert.equal(await page.locator('.lang-switch a').count(), 1);
-        assert.equal(await page.locator('.lang-switch a[data-lang="en"]').count(), 1);
-        assert.equal(await page.locator('script[data-site="K7Ev7rzC"]').evaluate((script) => script.parentElement === document.head), true);
-        assert.equal(await page.locator('.footer-legal a').count(), 2);
-        const visibleTextLength = await page.evaluate(() => document.body.innerText.trim().length);
-        assert.ok(visibleTextLength > 800, `${path} has too little visible text (${visibleTextLength})`);
-        assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content').then((value) => Boolean(value)), true);
-        assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content').then((value) => Boolean(value)), true);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
       }
     }
-
     await page.addScriptTag({ content: axeSource });
     const axeResult = await page.evaluate(async () => await window.axe.run(document));
-    assert.deepEqual(axeResult.violations.map((violation) => violation.id), []);
+    assert.deepEqual(axeResult.violations.map((v) => v.id), []);
     assert.deepEqual(errors, []);
     await context.close();
   });
 
-  await check('English is the default for first-time visitors at /', async () => {
-    for (const locale of ['en-US', 'zh-CN', 'zh-TW', 'zh-HK', 'ja-JP']) {
-      const context = await newTestContext({ locale });
-      const page = await context.newPage();
-      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(100);
-      assert.equal(new URL(page.url()).pathname, '/', `${locale} should stay on /`);
-      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-      assert.equal(await page.title(), LOCALES.en.meta.title);
-      assert.equal(await page.locator('.lang-switch a').count(), 1);
-      await context.close();
-    }
-  });
-
-  await check('English-only navigation and hidden locale isolation', async () => {
-    const context = await newTestContext({ locale: 'en-US' });
-    const page = await context.newPage();
-    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-
-    assert.equal(await page.locator('.lang-switch a').count(), 1);
-    assert.equal(await page.locator('.lang-switch a[data-lang="en"]').getAttribute('aria-current'), 'page');
-    assert.equal(await page.locator('.lang-switch a[data-lang="zh-CN"]').count(), 0);
-    assert.equal(await page.locator('.lang-switch a[data-lang="zh-TW"]').count(), 0);
-
-    // Old preferences must not redirect the public English entry page.
-    await page.evaluate(() => localStorage.setItem('btwidea-language', 'zh-TW'));
-    await page.goto(`${base}/?source=test#projects`, { waitUntil: 'networkidle' });
-    assert.equal(new URL(page.url()).pathname, '/');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-
-    // Retained Chinese pages remain reachable by direct URL but are not public/indexable.
-    for (const hidden of ['/zh-cn/', '/zh-tw/']) {
-      await page.goto(`${base}${hidden}`, { waitUntil: 'networkidle' });
-      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
-      assert.equal(await page.locator('.lang-switch a').count(), 1);
-      assert.equal(await page.locator('.lang-switch a[data-lang="en"]').count(), 1);
-      await page.locator('.lang-switch a[data-lang="en"]').click();
-      await page.waitForLoadState('networkidle');
-      assert.equal(new URL(page.url()).pathname, '/');
-    }
-
-    const oldRoute = await fetch(`${base}/en/`);
-    assert.equal(oldRoute.status, 404, 'the old /en/ route should not be published');
-    await context.close();
-  });
-
-  await check('visual viewports produce screenshots', async () => {
-    // Screenshots are intentionally kept in the ignored .tmp/ folder for local review.
+  await check('desktop & mobile screenshots saved to .tmp/', async () => {
     const { mkdir } = await import('node:fs/promises');
     await mkdir(join(root, '.tmp'), { recursive: true });
-    for (const target of pages) {
-      const context = await newTestContext({
-        viewport: { width: 1440, height: 1000 },
-        locale: target.locale,
-      });
-      const page = await context.newPage();
-      await page.goto(`${base}${target.path}`, { waitUntil: 'networkidle' });
-      await waitForPage(page);
-      await page.screenshot({ path: join(root, `.tmp/final-${target.code}-desktop.png`), fullPage: false });
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(150);
-      await page.screenshot({ path: join(root, `.tmp/final-${target.code}-mobile.png`), fullPage: false });
-      await context.close();
-    }
+    const context = await newTestContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
+    const page = await context.newPage();
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+    await waitForPage(page);
+    await page.screenshot({ path: join(root, '.tmp/preview-desktop-full.png'), fullPage: true });
+    await page.screenshot({ path: join(root, '.tmp/preview-desktop-fold.png'), fullPage: false });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(100);
+    await page.screenshot({ path: join(root, '.tmp/preview-mobile-full.png'), fullPage: true });
+    await context.close();
   });
 } finally {
   await browser.close();

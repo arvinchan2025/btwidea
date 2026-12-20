@@ -45,8 +45,7 @@ const localeSitemapEntries = PUBLIC_LOCALE_ORDER.map((code) => {
   const locale = LOCALES[code];
   const alternates = PUBLIC_LOCALE_ORDER.map((altCode) => {
     const alt = LOCALES[altCode];
-    const hreflang = altCode === 'zh-TW' ? 'zh-Hant' : altCode;
-    return `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${alt.path}" />`;
+    return `    <xhtml:link rel="alternate" hreflang="${alt.htmlLang}" href="${SITE.url}${alt.path}" />`;
   }).join('\n');
   return `  <url>
     <loc>${SITE.url}${locale.path}</loc>
@@ -54,7 +53,7 @@ const localeSitemapEntries = PUBLIC_LOCALE_ORDER.map((code) => {
 ${alternates}
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/" />
     <changefreq>weekly</changefreq>
-    <priority>${code === 'en' ? '1.0' : '0.9'}</priority>
+    <priority>1.0</priority>
   </url>`;
 });
 
@@ -63,8 +62,7 @@ const legalSitemapEntries = LEGAL_KINDS.flatMap((kind) =>
     const locale = LOCALES[code];
     const alternates = PUBLIC_LOCALE_ORDER.map((altCode) => {
       const alt = LOCALES[altCode];
-      const hreflang = altCode === 'zh-TW' ? 'zh-Hant' : altCode;
-      return `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${SITE.url}${legalPath(alt, kind)}" />`;
+      return `    <xhtml:link rel="alternate" hreflang="${alt.htmlLang}" href="${SITE.url}${legalPath(alt, kind)}" />`;
     }).join('\n');
     return `  <url>
     <loc>${SITE.url}${legalPath(locale, kind)}</loc>
@@ -114,44 +112,41 @@ Sitemap: ${SITE.url}/sitemap.xml
 
 await write(
   'llms.txt',
-  `# btwidea
+  `# BTWIdea
 
-> btwidea.com is a small, multilingual greenhouse for lightweight ideas: no-login toys and useful little tools that are quick to try and easy to share. The current featured project is PineWhisper.
+> BTWIdea (btwidea.com) is an independent software studio building practical, zero-bloat B2B tools, focused web utilities, and commercial Odoo addons.
 
-## Key facts
+## Products
 
-- btwidea.com is an index and introduction site for independent PoCs (proof-of-concept projects).
-- No login is required. There are no cross-project accounts.
-- The homepage loads PVUV for page-view analytics; PVUV may use first-party cookies or local storage for a random visitor identifier. There is no login or cross-project account system.
-- Each project lives on its own subdomain with its own data boundary. Read each project's own page for its data practices and rules.
-- Public language: English (at the root URL). Simplified Chinese and Traditional Chinese pages are retained for direct access only, marked noindex, and excluded from navigation, sitemap, hreflang, and this index.
+- [BTWIdea for Odoo](${SITE.odooUrl}): Commercial Odoo addons designed for clean installation, predictable behavior, and real production workflows.
+- [Product Demo Video](${SITE.odooDemoUrl}): Video walkthrough on YouTube.
+- [Odoo Addon Support](${SITE.odooSupportUrl}): Dedicated documentation and technical support portal.
+- [PayoutSnap](${SITE.payoutSnapUrl}): Free, no-login fee calculators for online sellers (starting with the 2026 U.S. eBay calculator).
 
-## Projects
+## Earlier Experiments
 
-- [PineWhisper](${SITE.pineWhisperUrl}): A no-login illustrated Christmas tree. Hosts grow a tree in about ten seconds; friends hang a charm and leave a sealed whisper. Whispers unlock on 25 December 2026 at 00:00 UTC. Public PNG posters and looping GIFs are supported.
-- [New Year Wish Jar](${SITE.wishJarUrl}): A no-login paper jar for wishes that open at 00:00 on 1 January 2027 in the owner's chosen time zone. Free in Phase 1; available in English, Spanish, Simplified Chinese, and Traditional Chinese.
+- [PineWhisper](${SITE.pineWhisperUrl}): Standalone no-login illustrated tree where friends hang charms and leave sealed notes.
+- [New Year Wish Jar](${SITE.wishJarUrl}): Standalone no-login paper jar for wishes sealed until the start of the new year.
 
-## Language
+## Key Facts
 
-- [English](${SITE.url}/)
+- Each product and experiment runs on its own subdomain with its own data boundary and documentation.
+- Public language: English at \`/\`. Localized legacy pages under \`/zh-cn/\` and \`/zh-tw/\` are \`noindex\` and excluded from navigation and sitemap.
 
-## Site documents
+## Site Documents
 
 - [Privacy Policy](${SITE.url}/privacy/)
 - [Terms of Service](${SITE.url}/terms/)
 
 ## Contact
 
-- Email: ${SITE.email}
-- Project feedback and ideas are welcome.
+- General & partnerships: ${SITE.email}
+- Odoo addon support: ${SITE.supportEmail} (${SITE.odooSupportUrl})
 
 Last updated: ${buildDate}
 `,
 );
 
-await write(
-  '.nojekyll',
-  '',
-);
+await write('.nojekyll', '');
 
 console.log(`done · css ${cssVersion} · js ${jsVersion}`);

@@ -1,15 +1,15 @@
 {
-  "name": "btwidea",
-  "short_name": "btwidea",
-  "description": "A small greenhouse for light ideas.",
+  "name": "BTWIdea",
+  "short_name": "BTWIdea",
+  "description": "Independent software studio building practical, zero-bloat B2B tools, focused web utilities, and commercial Odoo addons.",
   "lang": "en",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f3ede1",
-  "theme_color": "#f3ede1",
-  "categories": ["entertainment", "utilities"],
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F172A",
+  "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
       "src": "/assets/icon-192.png",
@@ -24,7 +24,13 @@
       "purpose": "any maskable"
     },
     {
-      "src": "/assets/favicon.svg",
+      "src": "/assets/btwidea-icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/btwidea-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

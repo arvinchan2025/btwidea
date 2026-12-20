@@ -2,7 +2,7 @@
   "name": "btwidea-homepage",
   "version": "1.0.0",
   "private": true,
-  "description": "A warm, no-login index for lightweight ideas incubated at btwidea.com.",
+  "description": "BTWIdea studio hub — practical, zero-bloat B2B tools and commercial Odoo addons.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
