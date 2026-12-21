@@ -7,6 +7,7 @@ export const SITE = {
   odooSupportUrl: 'https://odoo.btwidea.com/support/',
   odooDemoUrl: 'https://youtu.be/OTNYMogIX68',
   payoutSnapUrl: 'https://payoutsnap.com/',
+  plain16931Url: 'https://plain16931.btwidea.com/',
   pineWhisperUrl: 'https://timecapsule.btwidea.com/',
   pineWhisperName: 'PineWhisper',
   wishJarUrl: 'https://wishjar.btwidea.com/',
@@ -42,7 +43,7 @@ export const LOCALES = {
       ogImageAlt:
         'BTWIdea studio card: BTWIdea b. teal-dot mark on a deep navy background with the tagline Practical software, zero bloat.',
       keywords:
-        'BTWIdea, btwidea.com, B2B tools, web utilities, Odoo addons, commercial Odoo modules, PayoutSnap, PineWhisper, New Year Wish Jar',
+        'BTWIdea, btwidea.com, B2B tools, web utilities, Odoo addons, commercial Odoo modules, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: 'Skip to main content',
@@ -128,6 +129,19 @@ export const LOCALES = {
           ctaLabel: 'Open PayoutSnap',
           schemaCategory: 'FinanceApplication',
         },
+        {
+          category: 'WEB UTILITY',
+          state: 'LIVE',
+          name: 'Plain16931',
+          host: 'plain16931.btwidea.com',
+          href: SITE.plain16931Url,
+          external: true,
+          description:
+            'Zero-upload browser-based EN 16931 e-invoice pre-check (XRechnung / ZUGFeRD) with plain-English error fixes.',
+          tags: ['Zero upload', 'XRechnung / ZUGFeRD', 'EN 16931'],
+          ctaLabel: 'Open Plain16931',
+          schemaCategory: 'BusinessApplication',
+        },
       ],
     },
     principles: {
@@ -207,7 +221,7 @@ export const LOCALES = {
       ogTitle: 'BTWIdea — 务实的软件，零冗余',
       ogDescription: '专注商业 Odoo 插件、实用网页工具与 B2B 软件的独立工作室。',
       ogImageAlt: 'BTWIdea 品牌分享卡片。',
-      keywords: 'BTWIdea, B2B 工具, 实用工具, Odoo 插件, PayoutSnap, PineWhisper, New Year Wish Jar',
+      keywords: 'BTWIdea, B2B 工具, 实用工具, Odoo 插件, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: '跳到主要内容',
@@ -291,6 +305,19 @@ export const LOCALES = {
           ctaLabel: '打开 PayoutSnap',
           schemaCategory: 'FinanceApplication',
         },
+        {
+          category: '实用工具',
+          state: 'LIVE',
+          name: 'Plain16931',
+          host: 'plain16931.btwidea.com',
+          href: SITE.plain16931Url,
+          external: true,
+          description:
+            '零上传浏览器端 EN 16931 电子发票预检工具（支持 XRechnung / ZUGFeRD），提供直白英文报错修复建议。',
+          tags: ['零上传', 'XRechnung / ZUGFeRD', 'EN 16931'],
+          ctaLabel: '打开 Plain16931',
+          schemaCategory: 'BusinessApplication',
+        },
       ],
     },
     principles: {
@@ -367,7 +394,7 @@ export const LOCALES = {
       ogTitle: 'BTWIdea — 務實的軟體，零冗餘',
       ogDescription: '專注商業 Odoo 外掛、實用網頁工具與 B2B 軟體的獨立工作室。',
       ogImageAlt: 'BTWIdea 品牌分享卡片。',
-      keywords: 'BTWIdea, B2B 工具, 實用工具, Odoo 外掛, PayoutSnap, PineWhisper, New Year Wish Jar',
+      keywords: 'BTWIdea, B2B 工具, 實用工具, Odoo 外掛, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: '跳至主要內容',
@@ -450,6 +477,19 @@ export const LOCALES = {
           tags: ['免費', '免登入', '線上賣家'],
           ctaLabel: '開啟 PayoutSnap',
           schemaCategory: 'FinanceApplication',
+        },
+        {
+          category: '實用工具',
+          state: 'LIVE',
+          name: 'Plain16931',
+          host: 'plain16931.btwidea.com',
+          href: SITE.plain16931Url,
+          external: true,
+          description:
+            '零上傳瀏覽器端 EN 16931 電子發票預檢工具（支援 XRechnung / ZUGFeRD），提供直白英文錯誤修復建議。',
+          tags: ['零上傳', 'XRechnung / ZUGFeRD', 'EN 16931'],
+          ctaLabel: '開啟 Plain16931',
+          schemaCategory: 'BusinessApplication',
         },
       ],
     },

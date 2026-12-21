@@ -122,6 +122,7 @@ await write(
 - [Product Demo Video](${SITE.odooDemoUrl}): Video walkthrough on YouTube.
 - [Odoo Addon Support](${SITE.odooSupportUrl}): Dedicated documentation and technical support portal.
 - [PayoutSnap](${SITE.payoutSnapUrl}): Free, no-login fee calculators for online sellers (starting with the 2026 U.S. eBay calculator).
+- [Plain16931](${SITE.plain16931Url}): Zero-upload browser-based EN 16931 e-invoice pre-check (XRechnung / ZUGFeRD) with plain-English error fixes.
 
 ## Earlier Experiments
 

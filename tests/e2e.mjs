@@ -259,7 +259,7 @@ try {
       assert.equal(meta.lang, expected.htmlLang);
       assert.deepEqual(meta.analytics, [{ site: 'K7Ev7rzC', api: 'https://in.pvuv.ai', defer: true, inHead: true }]);
       assert.deepEqual(new Set(meta.types), new Set(['Organization', 'WebSite', 'WebPage', 'ItemList']));
-      assert.deepEqual(new Set(meta.projectNames), new Set(['BTWIdea for Odoo', 'PayoutSnap', 'PineWhisper', 'New Year Wish Jar']));
+      assert.deepEqual(new Set(meta.projectNames), new Set(['BTWIdea for Odoo', 'PayoutSnap', 'Plain16931', 'PineWhisper', 'New Year Wish Jar']));
       assert.deepEqual(
         new Set(meta.alternates),
         expected.isPublic ? new Set(['en', 'x-default']) : new Set(),
@@ -285,6 +285,12 @@ try {
       assert.ok(
         payoutLinks.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
         'payoutsnap links should open safely in new tab',
+      );
+      const plain16931Links = links.filter((link) => link.href === SITE.plain16931Url);
+      assert.ok(plain16931Links.length >= 2, 'expected routes to plain16931.btwidea.com');
+      assert.ok(
+        plain16931Links.every((link) => link.target === '_blank' && /noopener/.test(link.rel)),
+        'plain16931 links should open safely in new tab',
       );
       assert.ok(links.some((link) => link.href === SITE.odooDemoUrl), 'missing YouTube demo video link');
       assert.ok(links.some((link) => link.href === SITE.odooSupportUrl), 'missing Odoo support portal link');
@@ -359,6 +365,7 @@ try {
     const llms = await (await fetch(`${base}/llms.txt`)).text();
     assert.match(llms, /odoo\.btwidea\.com/);
     assert.match(llms, /payoutsnap\.com/);
+    assert.match(llms, /plain16931\.btwidea\.com/);
     assert.match(llms, /timecapsule\.btwidea\.com/);
     assert.match(llms, /support@btwidea\.com/);
   });

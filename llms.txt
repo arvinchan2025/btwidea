@@ -8,6 +8,7 @@
 - [Product Demo Video](https://youtu.be/OTNYMogIX68): Video walkthrough on YouTube.
 - [Odoo Addon Support](https://odoo.btwidea.com/support/): Dedicated documentation and technical support portal.
 - [PayoutSnap](https://payoutsnap.com/): Free, no-login fee calculators for online sellers (starting with the 2026 U.S. eBay calculator).
+- [Plain16931](https://plain16931.btwidea.com/): Zero-upload browser-based EN 16931 e-invoice pre-check (XRechnung / ZUGFeRD) with plain-English error fixes.
 
 ## Earlier Experiments
 
@@ -29,4 +30,4 @@
 - General & partnerships: hello@btwidea.com
 - Odoo addon support: support@btwidea.com (https://odoo.btwidea.com/support/)
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
