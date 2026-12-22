@@ -8,6 +8,7 @@ export const SITE = {
   odooDemoUrl: 'https://youtu.be/OTNYMogIX68',
   payoutSnapUrl: 'https://payoutsnap.com/',
   plain16931Url: 'https://plain16931.btwidea.com/',
+  plainZplUrl: 'https://zpl.btwidea.com/',
   pineWhisperUrl: 'https://timecapsule.btwidea.com/',
   pineWhisperName: 'PineWhisper',
   wishJarUrl: 'https://wishjar.btwidea.com/',
@@ -43,7 +44,7 @@ export const LOCALES = {
       ogImageAlt:
         'BTWIdea studio card: BTWIdea b. teal-dot mark on a deep navy background with the tagline Practical software, zero bloat.',
       keywords:
-        'BTWIdea, btwidea.com, B2B tools, web utilities, Odoo addons, commercial Odoo modules, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
+        'BTWIdea, btwidea.com, B2B tools, web utilities, Odoo addons, commercial Odoo modules, PayoutSnap, Plain16931, PlainZPL, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: 'Skip to main content',
@@ -142,6 +143,19 @@ export const LOCALES = {
           ctaLabel: 'Open Plain16931',
           schemaCategory: 'BusinessApplication',
         },
+        {
+          category: 'WEB UTILITY',
+          state: 'LIVE',
+          name: 'PlainZPL',
+          host: 'zpl.btwidea.com',
+          href: SITE.plainZplUrl,
+          external: true,
+          description:
+            'Zero-upload browser-based ZPL thermal label viewer and batch PDF/ZIP converter, available in English and Portuguese (PT-BR).',
+          tags: ['Zero upload', 'PDF / ZIP batch', 'EN / PT-BR'],
+          ctaLabel: 'Open PlainZPL',
+          schemaCategory: 'UtilitiesApplication',
+        },
       ],
     },
     principles: {
@@ -221,7 +235,7 @@ export const LOCALES = {
       ogTitle: 'BTWIdea — 务实的软件，零冗余',
       ogDescription: '专注商业 Odoo 插件、实用网页工具与 B2B 软件的独立工作室。',
       ogImageAlt: 'BTWIdea 品牌分享卡片。',
-      keywords: 'BTWIdea, B2B 工具, 实用工具, Odoo 插件, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
+      keywords: 'BTWIdea, B2B 工具, 实用工具, Odoo 插件, PayoutSnap, Plain16931, PlainZPL, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: '跳到主要内容',
@@ -318,6 +332,19 @@ export const LOCALES = {
           ctaLabel: '打开 Plain16931',
           schemaCategory: 'BusinessApplication',
         },
+        {
+          category: '实用工具',
+          state: 'LIVE',
+          name: 'PlainZPL',
+          host: 'zpl.btwidea.com',
+          href: SITE.plainZplUrl,
+          external: true,
+          description:
+            '纯浏览器零上传 ZPL 热敏标签查看与批量 PDF/ZIP 转换工具，支持 EN 与 PT-BR。',
+          tags: ['零上传', 'PDF / ZIP 批量', 'EN / PT-BR'],
+          ctaLabel: '打开 PlainZPL',
+          schemaCategory: 'UtilitiesApplication',
+        },
       ],
     },
     principles: {
@@ -394,7 +421,7 @@ export const LOCALES = {
       ogTitle: 'BTWIdea — 務實的軟體，零冗餘',
       ogDescription: '專注商業 Odoo 外掛、實用網頁工具與 B2B 軟體的獨立工作室。',
       ogImageAlt: 'BTWIdea 品牌分享卡片。',
-      keywords: 'BTWIdea, B2B 工具, 實用工具, Odoo 外掛, PayoutSnap, Plain16931, PineWhisper, New Year Wish Jar',
+      keywords: 'BTWIdea, B2B 工具, 實用工具, Odoo 外掛, PayoutSnap, Plain16931, PlainZPL, PineWhisper, New Year Wish Jar',
     },
     ui: {
       skip: '跳至主要內容',
@@ -490,6 +517,19 @@ export const LOCALES = {
           tags: ['零上傳', 'XRechnung / ZUGFeRD', 'EN 16931'],
           ctaLabel: '開啟 Plain16931',
           schemaCategory: 'BusinessApplication',
+        },
+        {
+          category: '實用工具',
+          state: 'LIVE',
+          name: 'PlainZPL',
+          host: 'zpl.btwidea.com',
+          href: SITE.plainZplUrl,
+          external: true,
+          description:
+            '純瀏覽器零上傳 ZPL 熱感標籤檢視與批次 PDF/ZIP 轉換工具，支援 EN 與 PT-BR。',
+          tags: ['零上傳', 'PDF / ZIP 批次', 'EN / PT-BR'],
+          ctaLabel: '開啟 PlainZPL',
+          schemaCategory: 'UtilitiesApplication',
         },
       ],
     },
